@@ -60,6 +60,7 @@ namespace Topor.Audio.Infra
         {
             for (int i = 0; i < Sources.Length; i++)
             {
+                if (Sources[i] == null) continue;
                 float gain = TrackGain * LayerGain[i] * ClipBaseGain[i] * busFactor;
                 Sources[i].volume = gain < 0f ? 0f : (gain > 1f ? 1f : gain);
             }

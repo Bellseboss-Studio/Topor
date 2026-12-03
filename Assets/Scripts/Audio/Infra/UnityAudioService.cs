@@ -383,8 +383,20 @@ namespace Topor.Audio.Infra
                 if (t >= 1f)
                 {
                     _trackFades.RemoveAt(i);
-                    if (fade.DestroyAtEnd) fade.Track.Destroy();
+                    if (fade.DestroyAtEnd)
+                    {
+                        RemoveLayerChangesFor(fade.Track);
+                        fade.Track.Destroy();
+                    }
                 }
+            }
+        }
+
+        private void RemoveLayerChangesFor(MusicTrack track)
+        {
+            for (int i = _layerChanges.Count - 1; i >= 0; i--)
+            {
+                if (_layerChanges[i].Track == track) _layerChanges.RemoveAt(i);
             }
         }
 
