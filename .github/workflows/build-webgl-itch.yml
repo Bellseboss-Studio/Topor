@@ -112,20 +112,29 @@ jobs:
           versioning: None
 
       - name: Verify WebGL payload
+        id: payload
         run: |
           set -euo pipefail
-          test -f build/WebGL/index.html || { echo "::error::No build/WebGL/index.html produced"; exit 1; }
-          ls -la build/WebGL | head -20
+          INDEX=$(find build -type f -name index.html -print -quit)
+          if [ -z "$INDEX" ]; then
+            echo "::error::No index.html produced anywhere under build/"
+            find build -maxdepth 3 -type d | head -40
+            exit 1
+          fi
+          ROOT=$(dirname "$INDEX")
+          echo "WebGL payload root: $ROOT"
+          ls -la "$ROOT" | head -20
+          echo "root=$ROOT" >> "$GITHUB_OUTPUT"
 
       - name: Strip DoNotShip / BackUpThisFolder
         run: |
           set -euo pipefail
-          find build/WebGL -depth -type d \( -name '*DoNotShip*' -o -name '*BackUpThisFolder*' \) -exec rm -rf {} +
+          find "${{ steps.payload.outputs.root }}" -depth -type d \( -name '*DoNotShip*' -o -name '*BackUpThisFolder*' \) -exec rm -rf {} +
 
       - uses: actions/upload-artifact@v4
         with:
           name: webgl-build
-          path: build/WebGL
+          path: ${{ steps.payload.outputs.root }}
           retention-days: 1
 
   deploy-itch:
