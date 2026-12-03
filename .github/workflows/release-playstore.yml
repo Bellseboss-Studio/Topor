@@ -207,38 +207,8 @@ jobs:
           path: release
           retention-days: 1
 
-  upload-play:
-    needs: [validate, build-android]
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: android-aab
-          path: release
-
-      - name: Verify AAB downloaded
-        run: |
-          set -euo pipefail
-          test -n "$(find release -name '*.aab' | head -1)" || { echo "::error::AAB missing after download"; exit 1; }
-          ls -la release
-
-      # Carga a la pista beta sin mandar a revisión: el AAB llega a Play Console y una persona
-      # decide cuándo promoverlo. Para publicar directo a producción, cambiar track a
-      # 'production' y quitar changesNotSentForReview (decisión explícita, no por defecto).
-      - uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.Bellseboss.Topor
-          releaseFiles: release/Topor-${{ needs.validate.outputs.version }}.aab
-          track: beta
-          changesNotSentForReview: true
-
   publish:
-    needs: [validate, build-android, upload-play]
+    needs: [validate, build-android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
