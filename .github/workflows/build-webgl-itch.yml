@@ -1,0 +1,190 @@
+name: Build WebGL (itch.io)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label to publish (X.Y.Z). Defaults to ProjectSettings.bundleVersion."
+        required: false
+        type: string
+      channel:
+        description: "itch.io channel to push to (use a scratch channel like dev for branch builds)."
+        required: false
+        type: string
+        default: webgl
+
+# This workflow only touches itch.io. It does NOT create or update a GitHub Release: the AAB
+# workflow (release-playstore.yml) is the single owner of the repository's Releases page.
+permissions: {}
+
+# Test builds are cheap and disposable: a newer run supersedes an older one.
+concurrency:
+  group: itch-webgl
+  cancel-in-progress: true
+
+# game-ci/unity-builder derives its editor image from ProjectVersion.txt unless one is given;
+# we pin it for the same reason as release-playstore.yml.
+# VERIFIED 2026-12-03 against Docker Hub:
+#   unityci/editor:ubuntu-6000.5.1f1-webgl-3 exists (and -3.2 / -3.2.2 / -4 / -4.0 / -4.0.0).
+# Topor uses the -3 suffix for Android already, so WebGL uses -3 too for a single convention.
+env:
+  UNITY_VERSION: 6000.5.1f1
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-webgl-3
+  # itch.io target. These are repository VARIABLES, not secrets: the slug is public.
+  # Settings -> Secrets and variables -> Actions -> Variables: ITCH_USER, ITCH_GAME.
+  ITCH_USER: ${{ vars.ITCH_USER }}
+  ITCH_GAME: ${{ vars.ITCH_GAME }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard — editor version matches ProjectVersion.txt
+        run: |
+          set -euo pipefail
+          PROJECT_VERSION=$(grep -m1 '^m_EditorVersion:' ProjectSettings/ProjectVersion.txt | awk '{print $2}')
+          echo "ProjectVersion.txt: ${PROJECT_VERSION} · workflow UNITY_VERSION: ${UNITY_VERSION}"
+          if [ "$PROJECT_VERSION" != "$UNITY_VERSION" ]; then
+            echo "::error::ProjectVersion.txt says ${PROJECT_VERSION} but the workflow pins ${UNITY_VERSION}."
+            echo "::error::Either commit the editor upgrade to ProjectVersion.txt or change UNITY_VERSION and UNITY_IMAGE together."
+            exit 1
+          fi
+
+      - name: Resolve version
+        id: version
+        run: |
+          set -euo pipefail
+          EXPLICIT="${{ github.event.inputs.version }}"
+          if [ -n "$EXPLICIT" ]; then
+            if ! echo "$EXPLICIT" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "::error::Invalid explicit version '$EXPLICIT' (expected X.Y.Z)"
+              exit 1
+            fi
+            VERSION="$EXPLICIT"
+          else
+            # workflow_dispatch inputs cannot have a computed default, so the default lives here.
+            VERSION=$(grep -E '^[[:space:]]*bundleVersion:' ProjectSettings/ProjectSettings.asset \
+              | head -1 | awk '{print $2}')
+            if [ -z "$VERSION" ]; then
+              echo "::error::Could not read bundleVersion from ProjectSettings.asset"
+              exit 1
+            fi
+            echo "No explicit version — using ProjectSettings.bundleVersion: $VERSION"
+          fi
+          echo "Publishing version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Guard — itch target configured
+        run: |
+          set -euo pipefail
+          if [ -z "${ITCH_USER}" ] || [ -z "${ITCH_GAME}" ]; then
+            echo "::error::ITCH_USER and ITCH_GAME must be set as repository variables."
+            echo "::error::They are the target in butler push <dir> <user>/<game>:<channel>."
+            exit 1
+          fi
+          echo "Target: ${ITCH_USER}/${ITCH_GAME}"
+
+      - name: Warn — WebGL decompression fallback
+        run: |
+          set -euo pipefail
+          # itch.io serves WebGL over plain HTTP(S) without the gzip/brotli content-encoding
+          # headers Unity expects, so a build using the default (disabled) decompression
+          # fallback can fail to boot in the browser. ProjectSettings/ProjectSettings.asset is
+          # committed with webGLDecompressionFallback: 0. We do NOT flip PlayerSettings from CI
+          # (that would be an unreviewed project change), so this only warns.
+          FALLBACK=$(grep -E '^[[:space:]]*webGLDecompressionFallback:' ProjectSettings/ProjectSettings.asset \
+            | head -1 | awk '{print $2}')
+          echo "webGLDecompressionFallback = ${FALLBACK:-<not found>}"
+          if [ "${FALLBACK:-0}" = "0" ]; then
+            echo "::warning::webGLDecompressionFallback is off. If the itch build stalls on the loading bar, enable Decompression Fallback (Player Settings > WebGL) and commit it."
+          fi
+
+  build-webgl:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: write
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: .github/workflows/scripts/free_disk_space.sh
+
+      - uses: game-ci/unity-builder@v4
+        with:
+          projectPath: .
+          customImage: ${{ env.UNITY_IMAGE }}
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: WebGL
+          buildsPath: build
+          # The published version is the itch label (--userversion), not a PlayerSettings bump.
+          versioning: None
+
+      - name: Verify WebGL payload
+        run: |
+          set -euo pipefail
+          test -f build/WebGL/index.html || { echo "::error::No build/WebGL/index.html produced"; exit 1; }
+          ls -la build/WebGL | head -20
+
+      - name: Strip DoNotShip / BackUpThisFolder
+        run: |
+          set -euo pipefail
+          find build/WebGL -depth -type d \( -name '*DoNotShip*' -o -name '*BackUpThisFolder*' \) -exec rm -rf {} +
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webgl-build
+          path: build/WebGL
+          retention-days: 1
+
+  deploy-itch:
+    needs: [validate, build-webgl]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
+      CHANNEL: ${{ github.event.inputs.channel || 'webgl' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: webgl-build
+          path: webgl
+
+      - name: Verify downloaded payload
+        run: |
+          set -euo pipefail
+          test -f webgl/index.html || { echo "::error::index.html missing after download"; exit 1; }
+
+      - name: Install butler
+        run: |
+          set -euo pipefail
+          # Official butler distribution (linux-amd64). The zip contains `butler` at its root.
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          mkdir -p butler-bin
+          unzip -q butler.zip -d butler-bin
+          chmod +x butler-bin/butler
+          ./butler-bin/butler -V
+
+      - name: Push to itch
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          set -euo pipefail
+          # Channels are created by butler on first push. Pushing the directory (not a zip) is
+          # what itch needs for an HTML5 game: it unzips/versions the upload and serves index.html.
+          ./butler-bin/butler push webgl "${ITCH_USER}/${ITCH_GAME}:${CHANNEL}" --userversion "$VERSION"
