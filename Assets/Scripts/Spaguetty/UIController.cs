@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using TMPro;
+using Topor.Audio.Domain;
+using Topor.Audio.Infra;
 using UnityEngine;
 using UnityEngine.UI;
 using Debug = UnityEngine.Debug;
@@ -16,10 +18,11 @@ public class UIController : MonoBehaviour, IUiControllerService
     [Tooltip("Nombres de los videos")] [SerializeField]
     private string videoClipStart, videoClipEndLose, videoClipEndWin;
 
-    [Header("FMOD events for videos")] [SerializeField]
-    private FMODUnity.StudioEventEmitter m_EventEmitter;
+    private const string SoundIdStart = "seq_InitGame";
+    private const string SoundIdEnd = "ui_beep";
 
-    [SerializeField] private FMODUnity.EventReference m_EventNameStart, m_EventNameEndLoose, m_EventNameEndWin;
+    private string _pendingSoundId;
+    private bool _pendingSoundIsSfx;
 
     private IGameLoop _gameLoop;
     public bool SelectedEndGame { get; private set; }
@@ -69,14 +72,15 @@ public class UIController : MonoBehaviour, IUiControllerService
         startPanel.SetActive(false);
         endGamePanel.SetActive(false);
         uiOfGame.SetActive(false);
-        AssignFMODEvent(m_EventNameStart);
+        AssignSound(SoundIdStart, isSfx: true);
         video.SetActive(true);
         StartCoroutine(StartVideo(timeToWatch));
     }
 
-    private void AssignFMODEvent(FMODUnity.EventReference eventRef)
+    private void AssignSound(string soundId, bool isSfx)
     {
-        m_EventEmitter.EventReference = eventRef;
+        _pendingSoundId = soundId;
+        _pendingSoundIsSfx = isSfx;
     }
 
     public void ShowUiOfGame()
@@ -105,7 +109,11 @@ public class UIController : MonoBehaviour, IUiControllerService
 
     private void StartAudioForVideo()
     {
-        m_EventEmitter.Play();
+        IAudioService audio = AudioServiceLocator.TryGet();
+        if (audio == null || string.IsNullOrEmpty(_pendingSoundId)) return;
+
+        if (_pendingSoundIsSfx) audio.PlaySfx(_pendingSoundId);
+        else audio.PlayUi(_pendingSoundId);
     }
 
     private void StartVideoPlayer()
@@ -143,7 +151,7 @@ public class UIController : MonoBehaviour, IUiControllerService
         startPanel.SetActive(false);
         endGamePanel.SetActive(false);
         uiOfGame.SetActive(false);
-        AssignFMODEvent(lose ? m_EventNameEndLoose : m_EventNameEndWin);
+        AssignSound(SoundIdEnd, isSfx: false);
         video.SetActive(true);
         StartCoroutine(StartVideo(timeToWatch));
     }
