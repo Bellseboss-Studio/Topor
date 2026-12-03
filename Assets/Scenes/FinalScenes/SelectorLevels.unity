@@ -438,28 +438,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 432728979}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &452532798
 GameObject:
   m_ObjectHideFlags: 0
@@ -1396,28 +1380,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 806293917}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &1102472471
 GameObject:
   m_ObjectHideFlags: 0
@@ -1614,7 +1582,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 432728981}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -1763,7 +1731,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1366676292}
-  - component: {fileID: 1366676295}
   - component: {fileID: 1366676298}
   - component: {fileID: 1366676297}
   - component: {fileID: 1366676299}
@@ -1793,37 +1760,6 @@ RectTransform:
   m_AnchoredPosition: {x: 720, y: 2268.5657}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1366676295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1366676291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 2085891426
-      Data2: 1210341770
-      Data3: -443684193
-      Data4: -1772807200
-    Path: event:/UI/ui_scroll
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!114 &1366676297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1839,21 +1775,6 @@ MonoBehaviour:
   scrollRect: {fileID: 599682219}
   minVelocityThreshold: 0.1
   maxVelocity: 5000
-  onScrollSound:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1366676295}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   scrollSoundId: ui_scroll
 --- !u!114 &1366676298
 MonoBehaviour:
@@ -2206,28 +2127,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1656493341}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1001 &1660028719
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2823,28 +2728,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1895618492}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &1910890115
 GameObject:
   m_ObjectHideFlags: 0
@@ -3182,7 +3071,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 806293919}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -3330,7 +3219,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1895618494}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -3477,7 +3366,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1656493343}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
