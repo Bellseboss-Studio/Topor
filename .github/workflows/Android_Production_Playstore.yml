@@ -63,7 +63,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.Bellseboss.Topor
+          packageName: com.bellseboss.studio.topor
           releaseFiles: build/Android/Android.aab
           track: beta
           changesNotSentForReview: true
