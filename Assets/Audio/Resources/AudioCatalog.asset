@@ -17,8 +17,18 @@ MonoBehaviour:
     bus: 1
     loop: 1
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
+    clips:
+    - {fileID: 8300000, guid: ca05fc4e9a46bdc43b3758a0f314fd0a, type: 3}
+    - {fileID: 8300000, guid: cbf411b9c6a9c024f8d3b3f59c291cf0, type: 3}
+    - {fileID: 8300000, guid: 250dd0d7f4dbe0643a8ec066ea6e6f9f, type: 3}
+    - {fileID: 8300000, guid: 9de5d5b682f33ff43862a08fc2399243, type: 3}
+    - {fileID: 8300000, guid: d9fe6f62ca4ccdb47b12a96a37078cc1, type: 3}
+    clipBaseDb:
+    - 0
+    - 0
+    - -3.5
+    - -6
+    - -6
     layerIds:
     - Banjo
     - GuitarBass
@@ -29,41 +39,104 @@ MonoBehaviour:
     bus: 2
     loop: 1
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
-    layerIds: []
+    clips:
+    - {fileID: 8300000, guid: 8da7da0fea237984e98ad4c45e6684ca, type: 3}
+    - {fileID: 8300000, guid: 5b2fe52b702c24744bbb871d043b9cea, type: 3}
+    - {fileID: 8300000, guid: 417bd0e3d9c57ef4f8ee70155daeebb5, type: 3}
+    - {fileID: 8300000, guid: c6a76140fa723a7438e12633e148a007, type: 3}
+    - {fileID: 8300000, guid: cfa7a8762712d5447add42ef7e5c251f, type: 3}
+    - {fileID: 8300000, guid: f7c091bd1a835cc4fae82a471be5070f, type: 3}
+    - {fileID: 8300000, guid: 3360f90ad1753c14f9bad734de433559, type: 3}
+    - {fileID: 8300000, guid: bb21740a4f610fd4ab5ca04f77b34457, type: 3}
+    - {fileID: 8300000, guid: c4479eba92da46447941a8ba7ead35b2, type: 3}
+    clipBaseDb:
+    - -14.5
+    - 0
+    - 0
+    - 0
+    - -3
+    - -3
+    - 0
+    - 0
+    - 0
+    layerIds:
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
   - id: sfx_hammerHitsGround
     bus: 2
     loop: 0
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
-    layerIds: []
+    clips:
+    - {fileID: 8300000, guid: 5892d1cf6895f5743aac60198f8665b6, type: 3}
+    - {fileID: 8300000, guid: 25a007ef2efa86742a2f6d44a01aa73b, type: 3}
+    - {fileID: 8300000, guid: 57b07d1e2fc5787449266021bd0d20a7, type: 3}
+    - {fileID: 8300000, guid: 5abcaedb6dc03a844bcd07c55baa6d0c, type: 3}
+    - {fileID: 8300000, guid: 7fe3bedcc2aa15249a13e11bc7891ce2, type: 3}
+    clipBaseDb:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    layerIds:
+    - 
+    - 
+    - 
+    - 
+    - 
   - id: ui_click
     bus: 3
     loop: 0
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
-    layerIds: []
+    clips:
+    - {fileID: 8300000, guid: 4da3f15a6dd280e48b2b961d10093957, type: 3}
+    - {fileID: 8300000, guid: 509feaf707f6dd9428a404de2e19cd17, type: 3}
+    - {fileID: 8300000, guid: f4e681480462fef4ea88bc5e6cbdd521, type: 3}
+    - {fileID: 8300000, guid: 30540b28d04d50f44b99141d7c36b88d, type: 3}
+    clipBaseDb:
+    - 0
+    - 0
+    - 0
+    - 0
+    layerIds:
+    - 
+    - 
+    - 
+    - 
   - id: ui_scroll
     bus: 3
     loop: 0
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
-    layerIds: []
+    clips:
+    - {fileID: 8300000, guid: e35fac10e5c3be74ea0dde88b01bc81d, type: 3}
+    clipBaseDb:
+    - 0
+    layerIds:
+    - 
   - id: ui_beep
     bus: 3
     loop: 0
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
-    layerIds: []
+    clips:
+    - {fileID: 8300000, guid: 2ab9e4e7a6763d24a91318f5340dbbf1, type: 3}
+    clipBaseDb:
+    - 0
+    layerIds:
+    - 
   - id: seq_InitGame
     bus: 2
     loop: 0
     baseVolumeDb: 0
-    clips: []
-    clipBaseDb: []
-    layerIds: []
+    clips:
+    - {fileID: 8300000, guid: c5c0ee04199aeee47829a381de158b7c, type: 3}
+    clipBaseDb:
+    - 0
+    layerIds:
+    - 
