@@ -83,3 +83,9 @@ crashlytics-build.properties
 *.jks
 *.p12
 /keystores/
+
+# Agent tooling state (machine-local)
+/.atl/
+
+# Leftover FMOD editor log (locked by the running editor)
+/fmod_editor.log
