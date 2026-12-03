@@ -7,13 +7,13 @@ Signed release APK, built locally, with the signing material kept out of the rep
 
 ## 0. Release identity (read this first)
 
-The app is **already live on Google Play** under `com.bellseboss.topor`. This is an update to that
+The app is **already live on Google Play** under `com.Bellseboss.Topor`. This is an update to that
 listing, **not** a new app: the package name may never change, and the versionCode must always move
 forward.
 
 | Field | Value |
 |---|---|
-| Package (applicationId) | `com.bellseboss.topor` |
+| Package (applicationId) | `com.Bellseboss.Topor` |
 | Version name | `1.5.0` |
 | Version code | `1005000` |
 | Signing model | **Play App Signing ON** — the local keystore is the *upload key*; Google re-signs the AAB/APK with the app signing key it holds |
@@ -132,7 +132,7 @@ Run from the project root. The credentials are already in the environment of the
 
 - Output: `Builds/topor-release.apk` (already gitignored).
 - The log prints the resolved identity before building:
-  `[BuildAndroid] identity=com.bellseboss.topor versionName=1.5.0 versionCode=1005000`.
+  `[BuildAndroid] identity=com.Bellseboss.Topor versionName=1.5.0 versionCode=1005000`.
 - Exit code: `0` only when `BuildReport.summary.result == Succeeded` **and** `totalErrors == 0`.
   The script calls `EditorApplication.Exit` itself — do **not** append `-quit`, Unity can exit 0
   after a failed build with `-quit`.
@@ -157,7 +157,7 @@ The same checks run from the Editor menu **Topor → Android → Build Signed Re
 
 | Setting | Expected |
 |---|---|
-| applicationId | `com.bellseboss.topor` |
+| applicationId | `com.Bellseboss.Topor` |
 | bundleVersion | `1.5.0` (or the `TOPOR_VERSION` override) |
 | bundleVersionCode | derived: `MAJOR*1_000_000 + MINOR*1_000 + PATCH` → `1005000` for `1.5.0` |
 | Scripting backend | IL2CPP |
@@ -190,7 +190,7 @@ apksigner verify --print-certs Builds/topor-release.apk
 unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|libfmodstudio|googlemobileads'
 ```
 
-Expected: `package: name='com.bellseboss.topor' versionCode='1005000' versionName='1.5.0'`, the
+Expected: `package: name='com.Bellseboss.Topor' versionCode='1005000' versionName='1.5.0'`, the
 **upload** certificate (the one in `E:/Bellseboss/Keystores/Topor/topor.keystore`, never the Unity
 debug key), and an empty native-lib grep. `aapt2` also reports `native-code: 'arm64-v8a'` only.
 

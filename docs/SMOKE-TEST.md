@@ -6,7 +6,7 @@ not eat a type.
 
 ## Play Console pre-upload checklist
 
-The app (`com.bellseboss.topor`) is already published; this is an **update**. Play Console keeps the
+The app (`com.Bellseboss.Topor`) is already published; this is an **update**. Play Console keeps the
 upload blocked until both declarations are answered, so do them first:
 
 - [ ] **Advertising ID declaration** — complete it and answer that the app does **not** use an
@@ -40,7 +40,7 @@ unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|libfmodstudio|googlemobile
 
 | Expectation | Fail means |
 |---|---|
-| `package: name='com.bellseboss.topor' versionCode='1005000' versionName='1.5.0'` | Identity drifted from `BuildAndroid.ApplyIdentity` / `ComputeVersionCode` |
+| `package: name='com.Bellseboss.Topor' versionCode='1005000' versionName='1.5.0'` | Identity drifted from `BuildAndroid.ApplyIdentity` / `ComputeVersionCode` |
 | `native-code: 'arm64-v8a'` only | Target architectures drifted (ARMv7 or x86 still enabled) |
 | `Signer #1 … DN: …` not the debug key | Signing fell back to debug; the env vars were not used |
 | Empty lib/ad grep output | FMOD or AdMob residue is still being packaged |
@@ -51,7 +51,7 @@ Install and follow the menu path without skipping a step:
 
 ```bash
 adb install -r Builds/topor-release.apk
-adb shell am start -n com.bellseboss.topor/com.unity3d.player.UnityPlayerActivity
+adb shell am start -n com.Bellseboss.Topor/com.unity3d.player.UnityPlayerActivity
 ```
 
 | # | Step | Pass condition |

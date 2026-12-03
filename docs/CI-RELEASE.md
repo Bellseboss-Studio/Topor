@@ -33,7 +33,7 @@ that appears to go backwards). If it fires, pass an explicit `version`.
 |---|---|---|
 | `validate` | Rejects any ref but `main`; fails when the pinned editor version differs from `ProjectVersion.txt`; computes `tag`, `version`, `versionCode` (`MAJOR*1000000 + MINOR*1000 + PATCH`); checks the versionCode is not behind the committed baseline; checks tag idempotency (a re-run is only allowed when a *draft* release already points at this commit). | Not `main`; editor version drift; malformed explicit version; versionCode regression; tag exists without a matching draft release. |
 | `build-android` | Frees disk, runs `game-ci/unity-builder` (`Android`, `androidAppBundle`, keystore from secrets), normalises the output to `release/Topor-<version>.aab`, uploads it as the `android-aab` artifact (1 day retention). | No `.aab` produced; Unity licence or keystore rejected; timeout after 120 min. |
-| `upload-play` | Sends the AAB to Play with the service account. Defaults to `track: beta` with `changesNotSentForReview: true`, so the artifact lands in Console and a human decides on promotion. | Service account lacks access to `com.bellseboss.topor`; versionCode already used on Play; Play API rejection. |
+| `upload-play` | Sends the AAB to Play with the service account. Defaults to `track: beta` with `changesNotSentForReview: true`, so the artifact lands in Console and a human decides on promotion. | Service account lacks access to `com.Bellseboss.Topor`; versionCode already used on Play; Play API rejection. |
 | `publish` | Creates the GitHub release named `Topor <tag>` and attaches the same AAB. Only runs after the Play upload succeeds, so the release marker never exists for an artifact Play refused. | Release already published for that tag (see the idempotency note below). |
 
 `androidExportType: androidAppBundle` is intentional: Play App Signing is ON, so Google re-signs
@@ -59,7 +59,7 @@ in the repository, in this file, or in a commit message.
 | `ANDROID_KEYSTORE_PASS` | Password of that keystore | `androidKeystorePass` |
 | `ANDROID_KEYALIAS_NAME` | Key alias inside the keystore | `androidKeyaliasName` |
 | `ANDROID_KEYALIAS_PASS` | Password of that alias | `androidKeyaliasPass` |
-| `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Play Console service-account JSON with release access to `com.bellseboss.topor` | `r0adkll/upload-google-play` → `serviceAccountJsonPlainText` |
+| `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Play Console service-account JSON with release access to `com.Bellseboss.Topor` | `r0adkll/upload-google-play` → `serviceAccountJsonPlainText` |
 
 If the Unity licence expires or the seat moves, `UNITY_LICENSE` must be regenerated — `UNITY_EMAIL`
 and `UNITY_PASSWORD` alone are not enough for the builder.

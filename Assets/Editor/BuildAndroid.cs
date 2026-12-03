@@ -31,7 +31,9 @@ namespace Topor.Editor
     /// </summary>
     public static class BuildAndroid
     {
-        public const string ApplicationId = "com.bellseboss.topor";
+        // Case-sensitive: this is the identity the app has shipped with since the first commit.
+        // Do not "normalise" it to lowercase — com.bellseboss.topor is a different app on Play.
+        public const string ApplicationId = "com.Bellseboss.Topor";
         public const string ProjectVersionName = "1.5.0";
         public const int ProjectVersionCode = 1005000;
         public const string OutputPath = "Builds/topor-release.apk";

@@ -172,7 +172,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.1
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.bellseboss.topor
+    Android: com.Bellseboss.Topor
     Standalone: com.BellsebossStudio.sampleTopo
   buildNumber:
     Standalone: 0
