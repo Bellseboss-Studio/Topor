@@ -1,0 +1,554 @@
+{
+  "generatedAt": "2026-12-03T01:56:38",
+  "source": "Topor_FMOD/Metadata (Event + AudioFile)",
+  "emitterComponents": 19,
+  "events": [
+    {
+      "id": "music_level1",
+      "path": "/Music/Levels/Level1",
+      "guid": "{a45a4eb1-83d2-436d-8d28-85e7d892009b}",
+      "bus": "Music",
+      "loop": true,
+      "clips": [
+        {
+          "sourceFile": "MX/Mx-Banjo_Level1-4-4_bpm135.wav",
+          "fileName": "Mx-Banjo_Level1-4-4_bpm135.wav",
+          "baseDb": 0.0,
+          "layer": "Banjo",
+          "dest": "Assets/Audio/Clips/Music/music_level1\\Mx-Banjo_Level1-4-4_bpm135.wav"
+        },
+        {
+          "sourceFile": "MX/Mx-Guitar-Bass_Level1-4-4_Bpm135.wav",
+          "fileName": "Mx-Guitar-Bass_Level1-4-4_Bpm135.wav",
+          "baseDb": 0.0,
+          "layer": "GuitarBass",
+          "dest": "Assets/Audio/Clips/Music/music_level1\\Mx-Guitar-Bass_Level1-4-4_Bpm135.wav"
+        },
+        {
+          "sourceFile": "MX/Mx-Fiddle_Level1-4-4_bpm135.wav",
+          "fileName": "Mx-Fiddle_Level1-4-4_bpm135.wav",
+          "baseDb": -3.5,
+          "layer": "Fiddle",
+          "dest": "Assets/Audio/Clips/Music/music_level1\\Mx-Fiddle_Level1-4-4_bpm135.wav"
+        },
+        {
+          "sourceFile": "MX/Mx-Topos1_Level1-4-4_bpm135.wav",
+          "fileName": "Mx-Topos1_Level1-4-4_bpm135.wav",
+          "baseDb": -6.0,
+          "layer": "Topos",
+          "dest": "Assets/Audio/Clips/Music/music_level1\\Mx-Topos1_Level1-4-4_bpm135.wav"
+        },
+        {
+          "sourceFile": "MX/Mx-Topos2_Level1-4-4_bpm135.wav",
+          "fileName": "Mx-Topos2_Level1-4-4_bpm135.wav",
+          "baseDb": -6.0,
+          "layer": "Topos",
+          "dest": "Assets/Audio/Clips/Music/music_level1\\Mx-Topos2_Level1-4-4_bpm135.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Prefabs/Audio/MainMenu_Audio.prefab#Mx",
+        "Assets/Scenes/FinalScenes/MainMenu.unity#Mx"
+      ],
+      "serializedPaths": [
+        "event:/Music/Levels/Level1"
+      ]
+    },
+    {
+      "id": "amb_dia",
+      "path": "/SFX/Ambiences/amb_dia",
+      "guid": "{89cc6f32-5962-4708-bc65-2dbc968b101f}",
+      "bus": "Sfx",
+      "loop": true,
+      "clips": [
+        {
+          "sourceFile": "SFX/Amb-Day/SFX-Day_Wind1.wav",
+          "fileName": "SFX-Day_Wind1.wav",
+          "baseDb": -14.5,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_Wind1.wav"
+        },
+        {
+          "sourceFile": "T_AMB_PlaceHolder-001.wav",
+          "fileName": "T_AMB_PlaceHolder-001.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\T_AMB_PlaceHolder-001.wav"
+        },
+        {
+          "sourceFile": "T_AMB_PlaceHolder-002.wav",
+          "fileName": "T_AMB_PlaceHolder-002.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\T_AMB_PlaceHolder-002.wav"
+        },
+        {
+          "sourceFile": "T_AMB_PlaceHolder-003.wav",
+          "fileName": "T_AMB_PlaceHolder-003.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\T_AMB_PlaceHolder-003.wav"
+        },
+        {
+          "sourceFile": "SFX/Amb-Day/SFX-Day_AmbienceBirds1.wav",
+          "fileName": "SFX-Day_AmbienceBirds1.wav",
+          "baseDb": -3.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_AmbienceBirds1.wav"
+        },
+        {
+          "sourceFile": "SFX/Amb-Day/SFX-Day_AmbienceBirds2.wav",
+          "fileName": "SFX-Day_AmbienceBirds2.wav",
+          "baseDb": -3.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_AmbienceBirds2.wav"
+        },
+        {
+          "sourceFile": "SFX/Amb-Day/SFX-Day_1.wav",
+          "fileName": "SFX-Day_1.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_1.wav"
+        },
+        {
+          "sourceFile": "SFX/Amb-Day/SFX-Day_3.wav",
+          "fileName": "SFX-Day_3.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_3.wav"
+        },
+        {
+          "sourceFile": "SFX/Amb-Day/SFX-Day_2.wav",
+          "fileName": "SFX-Day_2.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_2.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Prefabs/Audio/MainMenu_Audio.prefab#Amb",
+        "Assets/Scenes/FinalScenes/MainMenu.unity#Amb"
+      ],
+      "serializedPaths": [
+        "event:/SFX/Ambiences/amb_dia"
+      ]
+    },
+    {
+      "id": "sfx_hammerHitsGround",
+      "path": "/SFX/Characters/Moles/sfx_hammerHitsGround",
+      "guid": "{2a53da3f-00db-4c55-be80-cea9c00d03bb}",
+      "bus": "Sfx",
+      "loop": false,
+      "clips": [
+        {
+          "sourceFile": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_1.wav",
+          "fileName": "sfx_hammerHitsGround_1.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_1.wav"
+        },
+        {
+          "sourceFile": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_2.wav",
+          "fileName": "sfx_hammerHitsGround_2.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_2.wav"
+        },
+        {
+          "sourceFile": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_3.wav",
+          "fileName": "sfx_hammerHitsGround_3.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_3.wav"
+        },
+        {
+          "sourceFile": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_4.wav",
+          "fileName": "sfx_hammerHitsGround_4.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_4.wav"
+        },
+        {
+          "sourceFile": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_5.wav",
+          "fileName": "sfx_hammerHitsGround_5.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_5.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Prefabs/v1/Rules.prefab#hammer"
+      ],
+      "serializedPaths": [
+        "event:/SFX/Characters/Moles/sfx_hammerHitsGround"
+      ]
+    },
+    {
+      "id": "ui_click",
+      "path": "/UI/ui_click",
+      "guid": "{239a2823-b429-4dd7-ad81-e87ee1bb7ea8}",
+      "bus": "Ui",
+      "loop": false,
+      "clips": [
+        {
+          "sourceFile": "UI/SFX-UI_Click1.wav",
+          "fileName": "SFX-UI_Click1.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click1.wav"
+        },
+        {
+          "sourceFile": "UI/SFX-UI_Click2.wav",
+          "fileName": "SFX-UI_Click2.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click2.wav"
+        },
+        {
+          "sourceFile": "UI/SFX-UI_Click3.wav",
+          "fileName": "SFX-UI_Click3.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click3.wav"
+        },
+        {
+          "sourceFile": "UI/SFX-UI_Click4.wav",
+          "fileName": "SFX-UI_Click4.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click4.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Prefabs/v1/FloatConfig.prefab#SFX_Emitter",
+        "Assets/Prefabs/v1/FloatingPausa.prefab#SFX_Emitter",
+        "Assets/Prefabs/v1/Level.prefab#SFX_Emitter",
+        "Assets/Prefabs/v1/Rules.prefab#SFX_Emitter",
+        "Assets/Scenes/FinalScenes/MainMenu.unity#SFX_Emitter",
+        "Assets/Scenes/FinalScenes/SelectorLevels.unity#SFX_Emitter"
+      ],
+      "serializedPaths": [
+        "event:/UI/ui_click"
+      ]
+    },
+    {
+      "id": "ui_scroll",
+      "path": "/UI/ui_scroll",
+      "guid": "{7c542d62-598a-4824-9fea-8de5e01b5596}",
+      "bus": "Ui",
+      "loop": false,
+      "clips": [
+        {
+          "sourceFile": "Aux Assets/Whooshes/SFX Cellar - Whoosh 03.wav",
+          "fileName": "SFX Cellar - Whoosh 03.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ui/ui_scroll\\SFX Cellar - Whoosh 03.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Scenes/FinalScenes/SelectorLevels.unity#Rules"
+      ],
+      "serializedPaths": [
+        "event:/UI/ui_scroll"
+      ]
+    },
+    {
+      "id": "ui_beep",
+      "path": "/Utils/Beep",
+      "guid": "{0fb6927c-7a0e-42e7-9e80-d3e23fecf2a6}",
+      "bus": "Ui",
+      "loop": false,
+      "clips": [
+        {
+          "sourceFile": "Aux Assets/2Khz_Beep.wav",
+          "fileName": "2Khz_Beep.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Ui/ui_beep\\2Khz_Beep.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Prefabs/v1/CanvasUiGame.prefab#AudioPlayer",
+        "Assets/Prefabs/v1/CanvasUiGame.prefab#UIController.m_EventNameEndLoose",
+        "Assets/Prefabs/v1/CanvasUiGame.prefab#UIController.m_EventNameEndWin"
+      ],
+      "serializedPaths": [
+        "event:/Cinematics/Beep",
+        "event:/Utils/Beep"
+      ]
+    },
+    {
+      "id": "seq_InitGame",
+      "path": "/Cinematics/seq_InitGame",
+      "guid": "{23d2ece3-9cb8-4e58-98f3-dbad90c3c47e}",
+      "bus": "Sfx",
+      "loop": false,
+      "clips": [
+        {
+          "sourceFile": "Cinematics/Placeholder_InitGame_Seq.wav",
+          "fileName": "Placeholder_InitGame_Seq.wav",
+          "baseDb": 0.0,
+          "layer": "",
+          "dest": "Assets/Audio/Clips/Sfx/seq_InitGame\\Placeholder_InitGame_Seq.wav"
+        }
+      ],
+      "usedAt": [
+        "Assets/Prefabs/v1/CanvasUiGame.prefab#UIController.m_EventNameStart"
+      ],
+      "serializedPaths": [
+        "event:/Cinematics/seq_InitGame"
+      ]
+    }
+  ],
+  "unreferencedEvents": [
+    {
+      "path": "/Music/Animation",
+      "guid": "{5471870b-9196-479e-b220-c689afe96c21}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Intro",
+      "guid": "{66b167bf-afdd-4270-833c-82329e724515}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Levels/Level1_play",
+      "guid": "{14f2d1aa-a11e-4ccc-86ec-c7d7527098c3}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Levels/Level1_stop",
+      "guid": "{8dc9c19e-e0e8-40ea-a006-52f042100620}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Levels/Level2",
+      "guid": "{cbc0fb79-1a67-47b8-8194-354bcd3b5712}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Levels/Level3",
+      "guid": "{671f8a91-dabc-4263-bbcc-4d808c16a9b8}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Loose",
+      "guid": "{d00fe707-33c4-420d-9361-95fcc74adc91}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Menu",
+      "guid": "{de480311-41a8-4532-a998-43a0acffc131}",
+      "clips": 0
+    },
+    {
+      "path": "/Music/Win",
+      "guid": "{f5033dff-4792-44a9-bac4-fec190905f3f}",
+      "clips": 0
+    },
+    {
+      "path": "/SFX/Ambiences/amb_noche",
+      "guid": "{a4087f41-1ae0-430d-aa18-2a5ac9bea3da}",
+      "clips": 8
+    },
+    {
+      "path": "/SFX/Characters/Moles/dg_topoVoiceIdle",
+      "guid": "{4bf4ecf7-99bb-4077-8cbd-5a7acf9eece9}",
+      "clips": 5
+    },
+    {
+      "path": "/SFX/Characters/Moles/sfx_topoAppears",
+      "guid": "{47720053-4212-458a-837f-e22227be4460}",
+      "clips": 10
+    },
+    {
+      "path": "/SFX/Characters/Moles/sfx_topoLookAround",
+      "guid": "{e16dbf33-bc17-414a-b11a-2be30202a558}",
+      "clips": 5
+    },
+    {
+      "path": "/SFX/Characters/Moles/sfx_topoSquish",
+      "guid": "{7c89ad41-2abf-4e69-9423-88612583016f}",
+      "clips": 10
+    },
+    {
+      "path": "/SFX/Characters/Moles/sfx_topoTakesVegetable",
+      "guid": "{609528b6-0e94-4903-bdcd-50050c441bc7}",
+      "clips": 10
+    },
+    {
+      "path": "/UI/ui_levelSelect",
+      "guid": "{0476856d-2d5f-42fe-82a1-01686a605f1b}",
+      "clips": 3
+    },
+    {
+      "path": "/UI/ui_loose",
+      "guid": "{896c44f9-d692-4c6b-b777-b4ae821998b4}",
+      "clips": 1
+    },
+    {
+      "path": "/UI/ui_win",
+      "guid": "{18915562-8dad-4658-b713-ee282e78a830}",
+      "clips": 1
+    }
+  ],
+  "copiedFiles": [
+    {
+      "event": "music_level1",
+      "from": "MX/Mx-Banjo_Level1-4-4_bpm135.wav",
+      "to": "Assets/Audio/Clips/Music/music_level1\\Mx-Banjo_Level1-4-4_bpm135.wav",
+      "bytes": 6828778
+    },
+    {
+      "event": "music_level1",
+      "from": "MX/Mx-Guitar-Bass_Level1-4-4_Bpm135.wav",
+      "to": "Assets/Audio/Clips/Music/music_level1\\Mx-Guitar-Bass_Level1-4-4_Bpm135.wav",
+      "bytes": 6828778
+    },
+    {
+      "event": "music_level1",
+      "from": "MX/Mx-Fiddle_Level1-4-4_bpm135.wav",
+      "to": "Assets/Audio/Clips/Music/music_level1\\Mx-Fiddle_Level1-4-4_bpm135.wav",
+      "bytes": 12290114
+    },
+    {
+      "event": "music_level1",
+      "from": "MX/Mx-Topos1_Level1-4-4_bpm135.wav",
+      "to": "Assets/Audio/Clips/Music/music_level1\\Mx-Topos1_Level1-4-4_bpm135.wav",
+      "bytes": 6828778
+    },
+    {
+      "event": "music_level1",
+      "from": "MX/Mx-Topos2_Level1-4-4_bpm135.wav",
+      "to": "Assets/Audio/Clips/Music/music_level1\\Mx-Topos2_Level1-4-4_bpm135.wav",
+      "bytes": 6828778
+    },
+    {
+      "event": "amb_dia",
+      "from": "SFX/Amb-Day/SFX-Day_Wind1.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_Wind1.wav",
+      "bytes": 8743226
+    },
+    {
+      "event": "amb_dia",
+      "from": "T_AMB_PlaceHolder-001.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\T_AMB_PlaceHolder-001.wav",
+      "bytes": 5176548
+    },
+    {
+      "event": "amb_dia",
+      "from": "T_AMB_PlaceHolder-002.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\T_AMB_PlaceHolder-002.wav",
+      "bytes": 5176548
+    },
+    {
+      "event": "amb_dia",
+      "from": "T_AMB_PlaceHolder-003.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\T_AMB_PlaceHolder-003.wav",
+      "bytes": 5176548
+    },
+    {
+      "event": "amb_dia",
+      "from": "SFX/Amb-Day/SFX-Day_AmbienceBirds1.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_AmbienceBirds1.wav",
+      "bytes": 11692714
+    },
+    {
+      "event": "amb_dia",
+      "from": "SFX/Amb-Day/SFX-Day_AmbienceBirds2.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_AmbienceBirds2.wav",
+      "bytes": 13341954
+    },
+    {
+      "event": "amb_dia",
+      "from": "SFX/Amb-Day/SFX-Day_1.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_1.wav",
+      "bytes": 34519220
+    },
+    {
+      "event": "amb_dia",
+      "from": "SFX/Amb-Day/SFX-Day_3.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_3.wav",
+      "bytes": 30223036
+    },
+    {
+      "event": "amb_dia",
+      "from": "SFX/Amb-Day/SFX-Day_2.wav",
+      "to": "Assets/Audio/Clips/Ambience/amb_dia\\SFX-Day_2.wav",
+      "bytes": 31111572
+    },
+    {
+      "event": "sfx_hammerHitsGround",
+      "from": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_1.wav",
+      "to": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_1.wav",
+      "bytes": 153988
+    },
+    {
+      "event": "sfx_hammerHitsGround",
+      "from": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_2.wav",
+      "to": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_2.wav",
+      "bytes": 154816
+    },
+    {
+      "event": "sfx_hammerHitsGround",
+      "from": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_3.wav",
+      "to": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_3.wav",
+      "bytes": 136792
+    },
+    {
+      "event": "sfx_hammerHitsGround",
+      "from": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_4.wav",
+      "to": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_4.wav",
+      "bytes": 158944
+    },
+    {
+      "event": "sfx_hammerHitsGround",
+      "from": "SFX/Characters/Moles/HammerHitsGround/sfx_hammerHitsGround_5.wav",
+      "to": "Assets/Audio/Clips/Sfx/sfx_hammerHitsGround\\sfx_hammerHitsGround_5.wav",
+      "bytes": 164572
+    },
+    {
+      "event": "ui_click",
+      "from": "UI/SFX-UI_Click1.wav",
+      "to": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click1.wav",
+      "bytes": 765044
+    },
+    {
+      "event": "ui_click",
+      "from": "UI/SFX-UI_Click2.wav",
+      "to": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click2.wav",
+      "bytes": 482112
+    },
+    {
+      "event": "ui_click",
+      "from": "UI/SFX-UI_Click3.wav",
+      "to": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click3.wav",
+      "bytes": 386114
+    },
+    {
+      "event": "ui_click",
+      "from": "UI/SFX-UI_Click4.wav",
+      "to": "Assets/Audio/Clips/Ui/ui_click\\SFX-UI_Click4.wav",
+      "bytes": 386114
+    },
+    {
+      "event": "ui_scroll",
+      "from": "Aux Assets/Whooshes/SFX Cellar - Whoosh 03.wav",
+      "to": "Assets/Audio/Clips/Ui/ui_scroll\\SFX Cellar - Whoosh 03.wav",
+      "bytes": 123496
+    },
+    {
+      "event": "ui_beep",
+      "from": "Aux Assets/2Khz_Beep.wav",
+      "to": "Assets/Audio/Clips/Ui/ui_beep\\2Khz_Beep.wav",
+      "bytes": 16022
+    },
+    {
+      "event": "seq_InitGame",
+      "from": "Cinematics/Placeholder_InitGame_Seq.wav",
+      "to": "Assets/Audio/Clips/Sfx/seq_InitGame\\Placeholder_InitGame_Seq.wav",
+      "bytes": 759256
+    }
+  ]
+}
