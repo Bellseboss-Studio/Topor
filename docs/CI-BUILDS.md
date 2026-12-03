@@ -6,8 +6,8 @@ repository's **Releases** page; the other two only push to itch.io.
 | Workflow | Trigger | Artifact | Lands in | Secrets / vars |
 |---|---|---|---|---|
 | `release-playstore.yml` — **Release PlayStore (Signed AAB)** | `workflow_dispatch` (`version`, `bump`), **`main` only** | `Topor-<version>.aab`, signed with the upload key | **GitHub Release** `v<version>` (asset attached). Play Console upload stays manual. | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYALIAS_NAME`, `ANDROID_KEYALIAS_PASS` |
-| `build-webgl-itch.yml` — **Build WebGL (itch.io)** | `workflow_dispatch` (`version`, `channel`) | `build/WebGL` (directory, not a zip) | **itch.io**, channel **`webgl`** (override with the `channel` input, e.g. `dev`) | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `BUTLER_CREDENTIALS` + vars `ITCH_USER`, `ITCH_GAME` |
-| `build-android-apk.yml` — **Build Android APK (itch.io)** | `workflow_dispatch` (`version`) | `Topor-<version>.apk`, signed with the upload key | **itch.io**, channel **`android`**. Run artifact `android-apk` (1 day) is a butler-outage fallback only — it is **not** a release and never appears on the Releases page. | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYALIAS_NAME`, `ANDROID_KEYALIAS_PASS`, `BUTLER_CREDENTIALS` + vars `ITCH_USER`, `ITCH_GAME` |
+| `build-webgl-itch.yml` — **Build WebGL (itch.io)** | `workflow_dispatch` (no inputs) | `build/WebGL` (directory, not a zip) | **itch.io**, channel **`webgl`** | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `BUTLER_CREDENTIALS` + vars `ITCH_USER`, `ITCH_GAME` |
+| `build-android-apk.yml` — **Build Android APK (itch.io)** | `workflow_dispatch` (no inputs) | `Topor-<version>.apk`, signed with the upload key | **itch.io**, channel **`android`**. Run artifact `android-apk` (1 day) is a butler-outage fallback only — it is **not** a release and never appears on the Releases page. | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYALIAS_NAME`, `ANDROID_KEYALIAS_PASS`, `BUTLER_CREDENTIALS` + vars `ITCH_USER`, `ITCH_GAME` |
 
 All three pin the same editor: `UNITY_VERSION: 6000.5.1f1` and
 `UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-<target>-3`, and all three refuse to run when
@@ -15,19 +15,19 @@ All three pin the same editor: `UNITY_VERSION: 6000.5.1f1` and
 
 ## Which one do I run?
 
-- **Trying something in a browser** → `Build WebGL (itch.io)`. Push to `channel: dev` while
-  iterating so the public `webgl` channel keeps serving a known-good build.
-- **Trying something on a phone** → `Build Android APK (itch.io)`. Install from the itch page
-  (channel `android`) or, if butler is down, from the run's `android-apk` artifact.
+- **Trying something in a browser** → `Build WebGL (itch.io)`. One click, no inputs; it pushes to
+  the `webgl` channel.
+- **Trying something on a phone** → `Build Android APK (itch.io)`. One click, no inputs; install
+  from the itch page (channel `android`) or, if butler is down, from the run's `android-apk` artifact.
 - **Shipping** → `Release PlayStore (Signed AAB)`, then upload the AAB to Play by hand.
 
 **First push to a browser channel:** the channel name only hints the platform tag. After the first
 push, go to Edit game and tick **"This file will be played in the browser"** on the new upload, set
 the page to **Kind = HTML**, and delete any older HTML5 upload that still owns the play button.
 
-`version` is optional on both test workflows. When omitted they read
-`PlayerSettings.bundleVersion` from the checked-out ref (`1.5.0` today). `workflow_dispatch`
-inputs cannot have a computed default, so the fallback lives in the `validate` job.
+Both test workflows take **no inputs**. They read `PlayerSettings.bundleVersion` from the
+checked-out ref (`1.5.0` today) and push with that label. Only `release-playstore.yml` takes
+`bump` / `version`, because only it creates a tag and a GitHub Release.
 
 ## itch.io channels and the butler key
 

@@ -2,11 +2,6 @@ name: Build Android APK (itch.io)
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Version label to publish (X.Y.Z). Defaults to ProjectSettings.bundleVersion."
-        required: false
-        type: string
 
 # This workflow only touches itch.io plus a 1-day run artifact. It does NOT create or update a
 # GitHub Release: release-playstore.yml (signed AAB) is the single owner of the Releases page.
@@ -53,22 +48,11 @@ jobs:
         id: version
         run: |
           set -euo pipefail
-          EXPLICIT="${{ github.event.inputs.version }}"
-          if [ -n "$EXPLICIT" ]; then
-            if ! echo "$EXPLICIT" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-              echo "::error::Invalid explicit version '$EXPLICIT' (expected X.Y.Z)"
-              exit 1
-            fi
-            VERSION="$EXPLICIT"
-          else
-            # workflow_dispatch inputs cannot have a computed default, so the default lives here.
-            VERSION=$(grep -E '^[[:space:]]*bundleVersion:' ProjectSettings/ProjectSettings.asset \
-              | head -1 | awk '{print $2}')
-            if [ -z "$VERSION" ]; then
-              echo "::error::Could not read bundleVersion from ProjectSettings.asset"
-              exit 1
-            fi
-            echo "No explicit version — using ProjectSettings.bundleVersion: $VERSION"
+          VERSION=$(grep -E '^[[:space:]]*bundleVersion:' ProjectSettings/ProjectSettings.asset \
+            | head -1 | awk '{print $2}')
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not read bundleVersion from ProjectSettings.asset"
+            exit 1
           fi
           # Misma escala que release-playstore.yml y BuildAndroid.ComputeVersionCode.
           IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
