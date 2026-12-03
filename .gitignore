@@ -101,3 +101,9 @@ fmod_editor.log
 /Topor_FMOD/.cache/*
 
 /.utmp
+
+# Android signing material - key stores and passwords never enter version control
+*.keystore
+*.jks
+*.p12
+/keystores/
