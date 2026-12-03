@@ -61,14 +61,35 @@ namespace Topor.Audio.EditorTools
             ApplyFolder("Ui", ConfigureSfx);
         }
 
+        /// <summary>
+        /// AssetDatabase only accepts project-relative paths with forward slashes. The inventory
+        /// JSON stores Windows-style "dest" values, so normalise them (and strip an absolute
+        /// project prefix if one ever appears) before every load.
+        /// </summary>
+        private static string NormalizeAssetPath(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return path;
+
+            string normalized = path.Replace('\\', '/').Trim();
+
+            string projectRoot = Path.GetDirectoryName(Application.dataPath);
+            if (!string.IsNullOrEmpty(projectRoot))
+            {
+                projectRoot = projectRoot.Replace('\\', '/').TrimEnd('/');
+                if (normalized.StartsWith(projectRoot + "/", StringComparison.OrdinalIgnoreCase))
+                    normalized = normalized.Substring(projectRoot.Length + 1);
+            }
+            return normalized;
+        }
+
         private static void ApplyFolder(string category, Action<AudioImporter> configure)
         {
-            string dir = Path.Combine(ClipsRoot, category).Replace('\\', '/');
+            string dir = NormalizeAssetPath(Path.Combine(ClipsRoot, category));
             if (!Directory.Exists(dir)) return;
 
             foreach (string file in Directory.GetFiles(dir, "*.wav", SearchOption.AllDirectories))
             {
-                string assetPath = file.Replace('\\', '/');
+                string assetPath = NormalizeAssetPath(file);
                 if (AssetImporter.GetAtPath(assetPath) is not AudioImporter importer) continue;
                 configure(importer);
                 importer.SaveAndReimport();
@@ -153,7 +174,16 @@ namespace Topor.Audio.EditorTools
                 var layers = new List<string>();
                 foreach (InventoryClip c in evt.clips)
                 {
-                    clips.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(c.dest));
+                    string clipPath = NormalizeAssetPath(c.dest);
+                    AudioClip clip = string.IsNullOrEmpty(clipPath)
+                        ? null
+                        : AssetDatabase.LoadAssetAtPath<AudioClip>(clipPath);
+                    if (clip == null)
+                    {
+                        Debug.LogError("[Topor.Audio] Inventory clip not found at '" + clipPath +
+                                       "' (entry '" + entry.id + "'); the catalog slot is left empty.");
+                    }
+                    clips.Add(clip);
                     db.Add(c.baseDb);
                     layers.Add(c.layer ?? string.Empty);
                 }
