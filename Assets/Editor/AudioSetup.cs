@@ -208,7 +208,7 @@ namespace Topor.Audio.EditorTools
             string dir = Path.GetDirectoryName(MixerPath);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-            Assembly asm = typeof(Editor).Assembly;
+            Assembly asm = typeof(UnityEditor.Editor).Assembly;
             Type controllerType = asm.GetType("UnityEditor.Audio.AudioMixerController");
             if (controllerType == null)
             {
