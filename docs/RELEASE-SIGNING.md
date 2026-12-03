@@ -2,6 +2,9 @@
 
 Signed release APK, built locally, with the signing material kept out of the repository.
 
+> Building on CI instead? See [`CI-RELEASE.md`](CI-RELEASE.md) for the workflow, its jobs and the
+> required repository secrets. Both paths sign with the same upload key.
+
 ## 0. Release identity (read this first)
 
 The app is **already live on Google Play** under `com.bellseboss.topor`. This is an update to that
@@ -11,8 +14,8 @@ forward.
 | Field | Value |
 |---|---|
 | Package (applicationId) | `com.bellseboss.topor` |
-| Version name | `0.5.0` |
-| Version code | `5000` |
+| Version name | `1.5.0` |
+| Version code | `1005000` |
 | Signing model | **Play App Signing ON** — the local keystore is the *upload key*; Google re-signs the AAB/APK with the app signing key it holds |
 
 ### versionCode formula
@@ -98,7 +101,7 @@ $env:TOPOR_KEYSTORE_PASS   = "..."
 $env:TOPOR_KEYALIAS        = "..."
 $env:TOPOR_KEYALIAS_PASS   = "..."
 # optional, only to cut a release without editing ProjectSettings
-$env:TOPOR_VERSION         = "0.5.0"
+$env:TOPOR_VERSION         = "1.5.0"
 ```
 
 Bash:
@@ -108,7 +111,7 @@ export TOPOR_KEYSTORE_PATH="E:/Bellseboss/Keystores/Topor/topor.keystore"
 export TOPOR_KEYSTORE_PASS="..."
 export TOPOR_KEYALIAS="..."
 export TOPOR_KEYALIAS_PASS="..."
-export TOPOR_VERSION="0.5.0"   # optional
+export TOPOR_VERSION="1.5.0"   # optional
 ```
 
 Never echo these values into a log, a commit message or `ProjectSettings.asset`. The build script
@@ -129,7 +132,7 @@ Run from the project root. The credentials are already in the environment of the
 
 - Output: `Builds/topor-release.apk` (already gitignored).
 - The log prints the resolved identity before building:
-  `[BuildAndroid] identity=com.bellseboss.topor versionName=0.5.0 versionCode=5000`.
+  `[BuildAndroid] identity=com.bellseboss.topor versionName=1.5.0 versionCode=1005000`.
 - Exit code: `0` only when `BuildReport.summary.result == Succeeded` **and** `totalErrors == 0`.
   The script calls `EditorApplication.Exit` itself — do **not** append `-quit`, Unity can exit 0
   after a failed build with `-quit`.
@@ -155,8 +158,8 @@ The same checks run from the Editor menu **Topor → Android → Build Signed Re
 | Setting | Expected |
 |---|---|
 | applicationId | `com.bellseboss.topor` |
-| bundleVersion | `0.5.0` (or the `TOPOR_VERSION` override) |
-| bundleVersionCode | derived: `MAJOR*1_000_000 + MINOR*1_000 + PATCH` → `5000` for `0.5.0` |
+| bundleVersion | `1.5.0` (or the `TOPOR_VERSION` override) |
+| bundleVersionCode | derived: `MAJOR*1_000_000 + MINOR*1_000 + PATCH` → `1005000` for `1.5.0` |
 | Scripting backend | IL2CPP |
 | Target architecture | ARM64 only |
 | minSdkVersion | 26 |
@@ -165,7 +168,7 @@ The same checks run from the Editor menu **Topor → Android → Build Signed Re
 
 The version assertions split in two: the *effective* name/code must match what was derived for this
 run, and — when `TOPOR_VERSION` is **not** set — the committed `ProjectSettings.asset` must still be
-`0.5.0` / `5000`. That is the drift gate; pass `TOPOR_VERSION` to release a different version without
+`1.5.0` / `1005000`. That is the drift gate; pass `TOPOR_VERSION` to release a different version without
 editing the project.
 
 The six scenes are committed in `ProjectSettings/EditorBuildSettings.asset`, enabled, with their own
@@ -187,7 +190,7 @@ apksigner verify --print-certs Builds/topor-release.apk
 unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|libfmodstudio|googlemobileads'
 ```
 
-Expected: `package: name='com.bellseboss.topor' versionCode='5000' versionName='0.5.0'`, the
+Expected: `package: name='com.bellseboss.topor' versionCode='1005000' versionName='1.5.0'`, the
 **upload** certificate (the one in `E:/Bellseboss/Keystores/Topor/topor.keystore`, never the Unity
 debug key), and an empty native-lib grep. `aapt2` also reports `native-code: 'arm64-v8a'` only.
 
