@@ -5,6 +5,10 @@ GitHub's runners (no local Android Build Support needed) and publishes a GitHub 
 the artifact. Uploading to Play is **manual**: download the AAB and upload it in Play Console.
 There is no service-account step in CI.
 
+This is the only workflow that creates a GitHub Release. The fast-iteration builds (WebGL and
+Android APK) push to itch.io instead and never touch the Releases page — see
+[`CI-BUILDS.md`](CI-BUILDS.md).
+
 This is the CI counterpart of the local path in [`RELEASE-SIGNING.md`](RELEASE-SIGNING.md). The
 local path still works and is what you use for a fast smoke build; CI is the path that produces
 store artifacts.
