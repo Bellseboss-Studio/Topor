@@ -1,0 +1,206 @@
+name: Build Android APK (itch.io)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label to publish (X.Y.Z). Defaults to ProjectSettings.bundleVersion."
+        required: false
+        type: string
+
+# This workflow only touches itch.io plus a 1-day run artifact. It does NOT create or update a
+# GitHub Release: release-playstore.yml (signed AAB) is the single owner of the Releases page.
+permissions: {}
+
+concurrency:
+  group: itch-android
+  cancel-in-progress: true
+
+# Same pinning convention as release-playstore.yml.
+# VERIFIED 2026-12-03 against Docker Hub:
+#   unityci/editor:ubuntu-6000.5.1f1-android-3 exists (and -3.2 / -3.2.2 / -4 / -4.0 / -4.0.0).
+env:
+  UNITY_VERSION: 6000.5.1f1
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-android-3
+  # Shared with build-webgl-itch.yml: same game, different channel.
+  ITCH_USER: ${{ vars.ITCH_USER }}
+  ITCH_GAME: ${{ vars.ITCH_GAME }}
+  ITCH_CHANNEL: android
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      versionCode: ${{ steps.version.outputs.versionCode }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard — editor version matches ProjectVersion.txt
+        run: |
+          set -euo pipefail
+          PROJECT_VERSION=$(grep -m1 '^m_EditorVersion:' ProjectSettings/ProjectVersion.txt | awk '{print $2}')
+          echo "ProjectVersion.txt: ${PROJECT_VERSION} · workflow UNITY_VERSION: ${UNITY_VERSION}"
+          if [ "$PROJECT_VERSION" != "$UNITY_VERSION" ]; then
+            echo "::error::ProjectVersion.txt says ${PROJECT_VERSION} but the workflow pins ${UNITY_VERSION}."
+            echo "::error::Either commit the editor upgrade to ProjectVersion.txt or change UNITY_VERSION and UNITY_IMAGE together."
+            exit 1
+          fi
+
+      - name: Resolve version and versionCode
+        id: version
+        run: |
+          set -euo pipefail
+          EXPLICIT="${{ github.event.inputs.version }}"
+          if [ -n "$EXPLICIT" ]; then
+            if ! echo "$EXPLICIT" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "::error::Invalid explicit version '$EXPLICIT' (expected X.Y.Z)"
+              exit 1
+            fi
+            VERSION="$EXPLICIT"
+          else
+            # workflow_dispatch inputs cannot have a computed default, so the default lives here.
+            VERSION=$(grep -E '^[[:space:]]*bundleVersion:' ProjectSettings/ProjectSettings.asset \
+              | head -1 | awk '{print $2}')
+            if [ -z "$VERSION" ]; then
+              echo "::error::Could not read bundleVersion from ProjectSettings.asset"
+              exit 1
+            fi
+            echo "No explicit version — using ProjectSettings.bundleVersion: $VERSION"
+          fi
+          # Misma escala que release-playstore.yml y BuildAndroid.ComputeVersionCode.
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
+          VERSION_CODE=$((MAJOR * 1000000 + MINOR * 1000 + PATCH))
+          echo "Publishing version: $VERSION (versionCode $VERSION_CODE)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "versionCode=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Warn — versionCode below committed baseline
+        env:
+          COMPUTED: ${{ steps.version.outputs.versionCode }}
+        run: |
+          set -euo pipefail
+          # Not fatal here (unlike the AAB workflow): a test APK may legitimately be built from a
+          # branch whose ProjectSettings was not bumped yet. But Android refuses to install an APK
+          # over an existing install with a higher versionCode, so say it loudly.
+          COMMITTED=$(grep -E '^[[:space:]]*AndroidBundleVersionCode:' ProjectSettings/ProjectSettings.asset \
+            | head -1 | awk '{print $2}')
+          echo "Computed versionCode: ${COMPUTED} · committed baseline: ${COMMITTED:-<not found>}"
+          if [ -n "${COMMITTED:-}" ] && [ "$COMPUTED" -lt "$COMMITTED" ]; then
+            echo "::warning::versionCode ${COMPUTED} is below the committed ${COMMITTED}. Uninstall the installed app before installing this APK, or pass a higher 'version'."
+          fi
+
+      - name: Guard — itch target configured
+        run: |
+          set -euo pipefail
+          if [ -z "${ITCH_USER}" ] || [ -z "${ITCH_GAME}" ]; then
+            echo "::error::ITCH_USER and ITCH_GAME must be set as repository variables."
+            echo "::error::They are the target in butler push <file> <user>/<game>:<channel>."
+            exit 1
+          fi
+          echo "Target: ${ITCH_USER}/${ITCH_GAME}:${ITCH_CHANNEL}"
+
+  build-apk:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: write
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      VERSION: ${{ needs.validate.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: .github/workflows/scripts/free_disk_space.sh
+
+      - uses: game-ci/unity-builder@v4
+        with:
+          projectPath: .
+          customImage: ${{ env.UNITY_IMAGE }}
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          # APK (not AAB) so it can be sideloaded and published as an itch.io download.
+          androidExportType: androidPackage
+          buildName: Topor
+          buildsPath: build
+          versioning: Custom
+          version: ${{ needs.validate.outputs.version }}
+          androidVersionCode: ${{ needs.validate.outputs.versionCode }}
+          # Firma release: mismo keystore que el AAB. El APK de itch debe compartir la firma con
+          # la versión de Play, si no los usuarios no pueden migrar entre canales. Sin esto Unity
+          # firma con la debug key.
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystoreName: .github/release.keystore
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+
+      - name: Verify and normalize APK
+        run: |
+          set -euo pipefail
+          APK=$(find build/Android -name '*.apk' | head -1)
+          if [ -z "$APK" ]; then
+            echo "::error::No .apk found under build/Android"
+            exit 1
+          fi
+          echo "Found APK: $APK"
+          mkdir -p apk
+          cp "$APK" "apk/Topor-${VERSION}.apk"
+          ls -la apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: apk
+          # Fallback only: if itch (butler) is down, this is the way to get the APK. One day, not
+          # a release. Nothing here appears on the repository's Releases page.
+          retention-days: 1
+
+  publish-itch:
+    needs: [validate, build-apk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: apk
+
+      - name: Verify downloaded APK
+        run: |
+          set -euo pipefail
+          test -f "apk/Topor-${VERSION}.apk" || { echo "::error::APK missing after download"; exit 1; }
+          ls -la apk
+
+      - name: Install butler
+        run: |
+          set -euo pipefail
+          # Official butler distribution (linux-amd64). The zip contains `butler` at its root.
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          mkdir -p butler-bin
+          unzip -q butler.zip -d butler-bin
+          chmod +x butler-bin/butler
+          ./butler-bin/butler -V
+
+      - name: Push APK to itch
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          set -euo pipefail
+          # butler accepts a single file; do NOT zip it. A .apk pushed to a channel is served by
+          # itch as the Android download for that channel. Channel `android` is created on first
+          # push and is the conventional name (Galaga's publish-itch.yml uses the same one).
+          ./butler-bin/butler push "apk/Topor-${VERSION}.apk" \
+            "${ITCH_USER}/${ITCH_GAME}:${ITCH_CHANNEL}" --userversion "$VERSION"
