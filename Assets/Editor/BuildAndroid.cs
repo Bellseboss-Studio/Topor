@@ -32,8 +32,8 @@ namespace Topor.Editor
     public static class BuildAndroid
     {
         public const string ApplicationId = "com.bellseboss.topor";
-        public const string ProjectVersionName = "0.5.0";
-        public const int ProjectVersionCode = 5000;
+        public const string ProjectVersionName = "1.5.0";
+        public const int ProjectVersionCode = 1005000;
         public const string OutputPath = "Builds/topor-release.apk";
 
         private const string VersionVar = "TOPOR_VERSION";
@@ -171,7 +171,7 @@ namespace Topor.Editor
 
         /// <summary>
         /// Android versionCode from a MAJOR.MINOR.PATCH name, using the scheme shared with the
-        /// sibling Galaga project: major * 1_000_000 + minor * 1_000 + patch (0.5.0 -> 5000).
+        /// sibling Galaga project: major * 1_000_000 + minor * 1_000 + patch (1.5.0 -> 1005000).
         /// The code must be strictly greater than the version already published on Play; a lower
         /// value blocks every existing user from updating, so it is derived, never hand-picked.
         /// </summary>
@@ -183,7 +183,7 @@ namespace Topor.Editor
             {
                 throw new BuildFailedException(
                     "bundleVersion '" + versionName + "' is not MAJOR.MINOR.PATCH (three numeric parts, "
-                    + "e.g. 0.5.0). Refusing to derive a versionCode from it.");
+                    + "e.g. 1.5.0). Refusing to derive a versionCode from it.");
             }
 
             if (!int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out int major)
