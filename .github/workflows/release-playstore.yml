@@ -52,6 +52,20 @@ jobs:
           echo "::error::This workflow must run from main (current: ${{ github.ref }})."
           exit 1
 
+      - name: Guard — editor version matches ProjectVersion.txt
+        run: |
+          set -euo pipefail
+          # Unity en batchmode ABRE y actualiza un proyecto más viejo sin preguntar. Pinnear una
+          # versión distinta a la comprometida produce builds que no se corresponden con el
+          # proyecto, así que preferimos fallar acá y que una persona alinee las dos cosas.
+          PROJECT_VERSION=$(grep -m1 '^m_EditorVersion:' ProjectSettings/ProjectVersion.txt | awk '{print $2}')
+          echo "ProjectVersion.txt: ${PROJECT_VERSION} · workflow UNITY_VERSION: ${UNITY_VERSION}"
+          if [ "$PROJECT_VERSION" != "$UNITY_VERSION" ]; then
+            echo "::error::ProjectVersion.txt says ${PROJECT_VERSION} but the workflow pins ${UNITY_VERSION}."
+            echo "::error::Either commit the editor upgrade to ProjectVersion.txt or change UNITY_VERSION and UNITY_IMAGE together."
+            exit 1
+          fi
+
       - name: Compute next SemVer tag
         id: compute
         run: |

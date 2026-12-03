@@ -31,7 +31,7 @@ that appears to go backwards). If it fires, pass an explicit `version`.
 
 | Job | What it does | Fails when |
 |---|---|---|
-| `validate` | Rejects any ref but `main`; computes `tag`, `version`, `versionCode` (`MAJOR*1000000 + MINOR*1000 + PATCH`); checks the versionCode is not behind the committed baseline; checks tag idempotency (a re-run is only allowed when a *draft* release already points at this commit). | Not `main`; malformed explicit version; versionCode regression; tag exists without a matching draft release. |
+| `validate` | Rejects any ref but `main`; fails when the pinned editor version differs from `ProjectVersion.txt`; computes `tag`, `version`, `versionCode` (`MAJOR*1000000 + MINOR*1000 + PATCH`); checks the versionCode is not behind the committed baseline; checks tag idempotency (a re-run is only allowed when a *draft* release already points at this commit). | Not `main`; editor version drift; malformed explicit version; versionCode regression; tag exists without a matching draft release. |
 | `build-android` | Frees disk, runs `game-ci/unity-builder` (`Android`, `androidAppBundle`, keystore from secrets), normalises the output to `release/Topor-<version>.aab`, uploads it as the `android-aab` artifact (1 day retention). | No `.aab` produced; Unity licence or keystore rejected; timeout after 120 min. |
 | `upload-play` | Sends the AAB to Play with the service account. Defaults to `track: beta` with `changesNotSentForReview: true`, so the artifact lands in Console and a human decides on promotion. | Service account lacks access to `com.bellseboss.topor`; versionCode already used on Play; Play API rejection. |
 | `publish` | Creates the GitHub release named `Topor <tag>` and attaches the same AAB. Only runs after the Play upload succeeds, so the release marker never exists for an artifact Play refused. | Release already published for that tag (see the idempotency note below). |
@@ -66,6 +66,15 @@ and `UNITY_PASSWORD` alone are not enough for the builder.
 
 ## 4. Notes and known divergences
 
+- **Unity editor version must match the workflow pin.** `validate` compares the workflow's
+  `UNITY_VERSION` with `m_EditorVersion` in `ProjectSettings/ProjectVersion.txt` and fails on a
+  mismatch, because Unity batchmode silently upgrades an older project and the resulting AAB would
+  not correspond to the committed project. If the project declares a different editor than
+  `6000.5.1f1`, change `UNITY_VERSION` **and** `UNITY_IMAGE` in the same commit (or commit the
+  editor upgrade to `ProjectVersion.txt` first).
+- **Unity image availability is UNVERIFIED.** `unityci/editor:ubuntu-6000.5.1f1-android-3` must
+  exist on Docker Hub before the first run; game-ci has no fallback. Check it with
+  `docker manifest inspect unityci/editor:ubuntu-6000.5.1f1-android-3`.
 - **Two version sources.** CI derives the version from the tag/input and passes it to the builder;
   the local build derives it from `PlayerSettings.bundleVersion` (`BuildAndroid.ComputeVersionCode`).
   Both use the same `MAJOR*1000000 + MINOR*1000 + PATCH` scale — do not diverge from it.
