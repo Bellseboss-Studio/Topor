@@ -27,6 +27,17 @@ Signed release APK, built locally, with the signing material kept out of the rep
    `*.keystore`, `*.jks`, `*.p12` and `/keystores/` are gitignored. If the file ever shows up in
    `git status`, stop and rotate the key.
 
+3. **The audio assets authored once in the Editor.** `Assets/Audio/Resources/ToporMixer.mixer` and a
+   populated `AudioCatalog.asset` must exist (see `docs/AUDIO-SETUP.md`). Without them the build
+   succeeds but the game is silent: `AudioBootstrap` logs a warning and never registers the service.
+   Run `Topor/Setup/Audio Import Settings` and `Topor/Setup/Build Audio Mixer` once, commit the
+   generated assets and their `.meta` files, and only then build a release.
+
+There is **no** ads, EDM4U or Gradle-template prerequisite any more: AdMob and the External
+Dependency Manager are gone, the custom `mainTemplate.gradle` / `settingsTemplate.gradle` /
+`gradleTemplate.properties` are deleted (Unity regenerates stock defaults per build), and FMOD is
+gone from the tree. Nothing needs to be downloaded or resolved before building.
+
 ## 1. Environment variables
 
 Credentials come **only** from the environment. There is no `.env` file, no committed keystore and
@@ -106,19 +117,33 @@ The same checks run from the Editor menu **Topor → Android → Build Signed Re
 | Minify release (R8) | on |
 | Build scenes | SplashScreen, MainMenu, SelectorLevels, Base, LevelDay, LevelNight (in that order) |
 
-The scene assert passes only after the gameplay levels are added to the build list (S6 of the
-`android-release-resign` change). Until then a release build stops there on purpose.
+The six scenes are committed in `ProjectSettings/EditorBuildSettings.asset`, enabled, with their own
+`guid:` values. Index matters at runtime: `SelectorLevels` loads the level by **build index**, and the
+shared level config (`Assets/SO/Game/Levels/LevelConfig/LevelConfigSO.asset`, field `levelIndex`)
+points at index `3` — `Base`. If you ever insert a scene, re-check `levelIndex`, otherwise the level
+button silently loads the wrong scene.
+
+`Assets/link.xml` preserves only the `Topor.Audio` types (domain, infra, bootstrap). It is not a
+blanket preserve: Medium stripping still applies to the rest of the game. Do not turn it into an
+assembly-wide allow-list to "fix" a missing-script warning — fix the missing reference and confirm
+with the smoke run.
 
 ## 4. Verify the artifact
 
 ```bash
 aapt2 dump badging Builds/topor-release.apk | head -3
 apksigner verify --print-certs Builds/topor-release.apk
-unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|googlemobileads'
+unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|libfmodstudio|googlemobileads'
 ```
 
 Expected: `package: name='com.bellseboss.studio.topor' versionCode='1'`, the release certificate
-(not the debug key), and an empty native-lib grep.
+(not the debug key), and an empty native-lib grep. `aapt2` also reports `native-code: 'arm64-v8a'`
+only.
+
+Then install and walk the menu path — Splash → MainMenu → SelectorLevels → Base — with
+`adb logcat -s Unity`. The pass criteria are in `docs/SMOKE-TEST.md`: no missing-scene, no
+missing-script, no "type not found" line, audio audible through the sliders, and `Base` reachable
+from the level button.
 
 ## 5. Troubleshooting
 
@@ -128,4 +153,5 @@ Expected: `package: name='com.bellseboss.studio.topor' versionCode='1'`, the rel
 | `no keystore exists there` | `TOPOR_KEYSTORE_PATH` typo or a relative path resolved against the wrong directory |
 | `Android Build Support is not installed` | Prerequisite 1 |
 | `Pre-build assertions failed` | The listed settings drifted from the table in section 3; fix the project settings, do not relax the assert |
+| `AudioCatalog not found in a Resources folder` in `build-android.log` or logcat | Prerequisite 3 — the manual audio setup step did not run or was not committed |
 | `SECRET LEAK` | A password reached `ProjectSettings/*.asset`; clean it out and rotate the credential |
