@@ -1,0 +1,16 @@
+{
+    "name": "Topor.Audio.Infra",
+    "rootNamespace": "Topor.Audio.Infra",
+    "references": [
+        "Topor.Audio.Domain"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
