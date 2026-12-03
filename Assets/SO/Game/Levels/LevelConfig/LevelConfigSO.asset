@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 424a6862db9543e1a85acdc9f3e6c614, type: 3}
   m_Name: LevelConfigSO
   m_EditorClassIdentifier: 
-  levelIndex: 1
+  levelIndex: 3
   timeOfGame: 20
   canPlayCinematic: 0
   steps:
