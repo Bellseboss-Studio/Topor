@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -22,17 +23,33 @@ namespace Topor.Editor
     ///
     /// Required environment variables:
     ///   TOPOR_KEYSTORE_PATH, TOPOR_KEYSTORE_PASS, TOPOR_KEYALIAS, TOPOR_KEYALIAS_PASS
+    ///
+    /// Optional environment variable:
+    ///   TOPOR_VERSION — MAJOR.MINOR.PATCH. Overrides PlayerSettings.bundleVersion in memory for this
+    ///   build only, so a release can be cut without editing ProjectSettings.asset. The Android
+    ///   versionCode is always DERIVED from the effective bundleVersion (see ComputeVersionCode).
     /// </summary>
     public static class BuildAndroid
     {
-        public const string ApplicationId = "com.bellseboss.studio.topor";
-        public const int BundleVersionCode = 1;
+        public const string ApplicationId = "com.bellseboss.topor";
+        public const string ProjectVersionName = "0.5.0";
+        public const int ProjectVersionCode = 5000;
         public const string OutputPath = "Builds/topor-release.apk";
 
+        private const string VersionVar = "TOPOR_VERSION";
         private const string KeystorePathVar = "TOPOR_KEYSTORE_PATH";
         private const string KeystorePassVar = "TOPOR_KEYSTORE_PASS";
         private const string KeyaliasVar = "TOPOR_KEYALIAS";
         private const string KeyaliasPassVar = "TOPOR_KEYALIAS_PASS";
+
+        /// <summary>Effective identity for this run, resolved once in ApplyIdentity.</summary>
+        private static string _versionName;
+        private static int _versionCode;
+
+        /// <summary>Committed values, captured before any in-memory override.</summary>
+        private static string _originalVersionName;
+        private static int _originalVersionCode;
+        private static bool _versionRestoreNeeded;
 
         /// <summary>
         /// Design D9 build order. The three gameplay levels land in S6; until then the scene assert
@@ -129,8 +146,75 @@ namespace Topor.Editor
         private static void ApplyIdentity()
         {
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, ApplicationId);
-            PlayerSettings.Android.bundleVersionCode = BundleVersionCode;
             EditorUserBuildSettings.buildAppBundle = false;
+
+            _originalVersionName = PlayerSettings.bundleVersion;
+            _originalVersionCode = PlayerSettings.Android.bundleVersionCode;
+
+            string versionOverride = Environment.GetEnvironmentVariable(VersionVar);
+            bool overridden = !string.IsNullOrWhiteSpace(versionOverride);
+            if (overridden)
+            {
+                PlayerSettings.bundleVersion = versionOverride.Trim();
+                _versionRestoreNeeded = true;
+            }
+
+            _versionName = PlayerSettings.bundleVersion;
+            _versionCode = ComputeVersionCode(_versionName);
+            PlayerSettings.Android.bundleVersionCode = _versionCode;
+
+            Debug.Log("[BuildAndroid] identity=" + ApplicationId
+                      + " versionName=" + _versionName
+                      + " versionCode=" + _versionCode
+                      + (overridden ? " (version name from " + VersionVar + ")" : " (version name from ProjectSettings)"));
+        }
+
+        /// <summary>
+        /// Android versionCode from a MAJOR.MINOR.PATCH name, using the scheme shared with the
+        /// sibling Galaga project: major * 1_000_000 + minor * 1_000 + patch (0.5.0 -> 5000).
+        /// The code must be strictly greater than the version already published on Play; a lower
+        /// value blocks every existing user from updating, so it is derived, never hand-picked.
+        /// </summary>
+        public static int ComputeVersionCode(string versionName)
+        {
+            string[] parts = (versionName ?? string.Empty).Trim().Split('.');
+
+            if (parts.Length != 3 || parts.Any(part => part.Length == 0 || !part.All(IsAsciiDigit)))
+            {
+                throw new BuildFailedException(
+                    "bundleVersion '" + versionName + "' is not MAJOR.MINOR.PATCH (three numeric parts, "
+                    + "e.g. 0.5.0). Refusing to derive a versionCode from it.");
+            }
+
+            if (!int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out int major)
+                || !int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out int minor)
+                || !int.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out int patch))
+            {
+                throw new BuildFailedException(
+                    "bundleVersion '" + versionName + "' has a part outside the Int32 range.");
+            }
+
+            if (minor > 999 || patch > 999)
+            {
+                throw new BuildFailedException(
+                    "bundleVersion '" + versionName + "' uses minor or patch > 999; the parts would "
+                    + "collide under major*1e6 + minor*1e3 + patch.");
+            }
+
+            long code = (long)major * 1_000_000L + (long)minor * 1_000L + patch;
+            if (code <= 0 || code > 2100000000L)
+            {
+                throw new BuildFailedException(
+                    "Derived versionCode " + code + " from '" + versionName + "' is outside the Android "
+                    + "range 1..2100000000.");
+            }
+
+            return (int)code;
+        }
+
+        private static bool IsAsciiDigit(char value)
+        {
+            return value >= '0' && value <= '9';
         }
 
         private static void ApplySigning()
@@ -159,12 +243,24 @@ namespace Topor.Editor
             PlayerSettings.Android.keyaliasPass = keyaliasPass;
         }
 
-        /// <summary>In-memory only: the credential values never reach ProjectSettings.asset.</summary>
+        /// <summary>
+        /// In-memory only: neither the credential values nor the TOPOR_VERSION override may reach
+        /// ProjectSettings.asset when Unity flushes settings on exit.
+        /// </summary>
         private static void ClearCredentialsFromMemory()
         {
             PlayerSettings.Android.keystoreName = string.Empty;
             PlayerSettings.Android.keystorePass = string.Empty;
             PlayerSettings.Android.keyaliasPass = string.Empty;
+
+            if (_versionRestoreNeeded)
+            {
+                PlayerSettings.bundleVersion = _originalVersionName;
+                PlayerSettings.Android.bundleVersionCode = _originalVersionCode;
+                _versionRestoreNeeded = false;
+                Debug.Log("[BuildAndroid] restored committed version name/code (" + _originalVersionName
+                          + " / " + _originalVersionCode + ") after the " + VersionVar + " override.");
+            }
         }
 
         private static void AssertAndroidModuleInstalled()
@@ -190,10 +286,34 @@ namespace Topor.Editor
                 errors.Add("applicationId is '" + applicationId + "', expected '" + ApplicationId + "'.");
             }
 
-            if (PlayerSettings.Android.bundleVersionCode != BundleVersionCode)
+            if (!string.Equals(PlayerSettings.bundleVersion, _versionName, StringComparison.Ordinal))
+            {
+                errors.Add("bundleVersion is '" + PlayerSettings.bundleVersion
+                           + "', expected the effective '" + _versionName + "'.");
+            }
+
+            if (PlayerSettings.Android.bundleVersionCode != _versionCode)
             {
                 errors.Add("bundleVersionCode is " + PlayerSettings.Android.bundleVersionCode
-                           + ", expected " + BundleVersionCode + ".");
+                           + ", expected the derived " + _versionCode + " from '" + _versionName + "'.");
+            }
+
+            // Drift gate for the committed values. Skipped when TOPOR_VERSION overrides the version
+            // name on purpose; the derived code is still validated above.
+            if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(VersionVar)))
+            {
+                if (!string.Equals(_versionName, ProjectVersionName, StringComparison.Ordinal))
+                {
+                    errors.Add("committed bundleVersion is '" + _versionName + "', expected '"
+                               + ProjectVersionName + "' (set " + VersionVar + " to cut a release without "
+                               + "editing ProjectSettings).");
+                }
+
+                if (_versionCode != ProjectVersionCode)
+                {
+                    errors.Add("derived versionCode is " + _versionCode + ", expected " + ProjectVersionCode
+                               + " for version " + ProjectVersionName + ".");
+                }
             }
 
             if (PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android) != ScriptingImplementation.IL2CPP)
