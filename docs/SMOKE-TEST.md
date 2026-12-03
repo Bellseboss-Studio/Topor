@@ -15,7 +15,7 @@ upload blocked until both declarations are answered, so do them first:
 - [ ] **EU trader-status declaration** — complete it (DSA requirement; the listing stays limited
       until it is answered).
 - [ ] **Confirm the next versionCode is strictly greater than the published one.** The APK/AAB must
-      carry a code above the one already live — `5000` for `0.5.0` (`aapt2 dump badging` shows it;
+      carry a code above the one already live — `1005000` for `1.5.0` (`aapt2 dump badging` shows it;
       formula in `docs/RELEASE-SIGNING.md` §0). A lower value blocks every existing user's update.
 
 **Status: the procedure is committed, the run is pending.** Android Build Support is not installed
@@ -40,7 +40,7 @@ unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|libfmodstudio|googlemobile
 
 | Expectation | Fail means |
 |---|---|
-| `package: name='com.bellseboss.topor' versionCode='5000' versionName='0.5.0'` | Identity drifted from `BuildAndroid.ApplyIdentity` / `ComputeVersionCode` |
+| `package: name='com.bellseboss.topor' versionCode='1005000' versionName='1.5.0'` | Identity drifted from `BuildAndroid.ApplyIdentity` / `ComputeVersionCode` |
 | `native-code: 'arm64-v8a'` only | Target architectures drifted (ARMv7 or x86 still enabled) |
 | `Signer #1 … DN: …` not the debug key | Signing fell back to debug; the env vars were not used |
 | Empty lib/ad grep output | FMOD or AdMob residue is still being packaged |
