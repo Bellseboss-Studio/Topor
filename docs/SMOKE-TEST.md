@@ -4,8 +4,22 @@ Authoritative gate for the `android-release-resign` change. Everything else in t
 pipeline is static or scripted; this run is what proves the APK is playable and that stripping did
 not eat a type.
 
+## Play Console pre-upload checklist
+
+The app (`com.bellseboss.topor`) is already published; this is an **update**. Play Console keeps the
+upload blocked until both declarations are answered, so do them first:
+
+- [ ] **Advertising ID declaration** — complete it and answer that the app does **not** use an
+      advertising ID. AdMob was removed: there is no ads SDK and no advertising identifier in the
+      build (`unzip -l … | grep -i googlemobileads` must be empty).
+- [ ] **EU trader-status declaration** — complete it (DSA requirement; the listing stays limited
+      until it is answered).
+- [ ] **Confirm the next versionCode is strictly greater than the published one.** The APK/AAB must
+      carry a code above the one already live — `5000` for `0.5.0` (`aapt2 dump badging` shows it;
+      formula in `docs/RELEASE-SIGNING.md` §0). A lower value blocks every existing user's update.
+
 **Status: the procedure is committed, the run is pending.** Android Build Support is not installed
-for Unity 6000.5.1f1, so no APK exists yet. See `docs/RELEASE-SIGNING.md` §0.
+for Unity 6000.5.1f1, so no APK exists yet. See `docs/RELEASE-SIGNING.md` §1.
 
 ## 0. Preconditions
 
@@ -26,7 +40,7 @@ unzip -l Builds/topor-release.apk | grep -Ei 'libfmod|libfmodstudio|googlemobile
 
 | Expectation | Fail means |
 |---|---|
-| `package: name='com.bellseboss.studio.topor' versionCode='1'` | Identity drifted from `BuildAndroid.ApplyIdentity` |
+| `package: name='com.bellseboss.topor' versionCode='5000' versionName='0.5.0'` | Identity drifted from `BuildAndroid.ApplyIdentity` / `ComputeVersionCode` |
 | `native-code: 'arm64-v8a'` only | Target architectures drifted (ARMv7 or x86 still enabled) |
 | `Signer #1 … DN: …` not the debug key | Signing fell back to debug; the env vars were not used |
 | Empty lib/ad grep output | FMOD or AdMob residue is still being packaged |
@@ -37,7 +51,7 @@ Install and follow the menu path without skipping a step:
 
 ```bash
 adb install -r Builds/topor-release.apk
-adb shell am start -n com.bellseboss.studio.topor/com.unity3d.player.UnityPlayerActivity
+adb shell am start -n com.bellseboss.topor/com.unity3d.player.UnityPlayerActivity
 ```
 
 | # | Step | Pass condition |
