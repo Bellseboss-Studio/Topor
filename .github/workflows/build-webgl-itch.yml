@@ -11,7 +11,7 @@ on:
         description: "itch.io channel to push to (use a scratch channel like dev for branch builds)."
         required: false
         type: string
-        default: html5
+        default: webgl
 
 # This workflow only touches itch.io. It does NOT create or update a GitHub Release: the AAB
 # workflow (release-playstore.yml) is the single owner of the repository's Releases page.
@@ -158,7 +158,7 @@ jobs:
       actions: read
     env:
       VERSION: ${{ needs.validate.outputs.version }}
-      CHANNEL: ${{ github.event.inputs.channel || 'html5' }}
+      CHANNEL: ${{ github.event.inputs.channel || 'webgl' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
