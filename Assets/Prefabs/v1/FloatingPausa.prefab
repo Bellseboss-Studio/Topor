@@ -345,7 +345,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 3932108239838601989}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -503,7 +503,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7918625531796405147}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -975,7 +975,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 3234923851134401028}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -1031,28 +1031,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3872784754665154244}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &3914482064010812220
 GameObject:
   m_ObjectHideFlags: 0
@@ -1383,28 +1367,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5686213740165863356}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &5737072278345288695
 GameObject:
   m_ObjectHideFlags: 0
@@ -1763,28 +1731,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 8160924663274604568}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &8211075860489245668
 GameObject:
   m_ObjectHideFlags: 0

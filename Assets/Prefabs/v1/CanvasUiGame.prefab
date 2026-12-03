@@ -166,28 +166,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 478555337218132155}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 263623292
-      Data2: 1122466318
-      Data3: -489455458
-      Data4: -1494029249
-    Path: event:/Cinematics/Beep
-  Event: 
-  PlayEvent: 0
-  StopEvent: 12
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_beep
+  playOnEnable: 0
 --- !u!1 &549930013124068898
 GameObject:
   m_ObjectHideFlags: 0
@@ -935,28 +919,6 @@ MonoBehaviour:
   videoClipStart: initGame
   videoClipEndLose: GameLose
   videoClipEndWin: GameWin
-  m_EventEmitter: {fileID: 2811562309334295289}
-  m_EventNameStart:
-    Guid:
-      Data1: 601025763
-      Data2: 1314430136
-      Data3: -1378094184
-      Data4: 2126824336
-    Path: event:/Cinematics/seq_InitGame
-  m_EventNameEndLoose:
-    Guid:
-      Data1: 263623292
-      Data2: 1122466318
-      Data3: -489455458
-      Data4: -1494029249
-    Path: event:/Utils/Beep
-  m_EventNameEndWin:
-    Guid:
-      Data1: 263623292
-      Data2: 1122466318
-      Data3: -489455458
-      Data4: -1494029249
-    Path: event:/Utils/Beep
 --- !u!114 &764191257342872135
 MonoBehaviour:
   m_ObjectHideFlags: 0

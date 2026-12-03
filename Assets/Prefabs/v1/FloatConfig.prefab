@@ -1051,10 +1051,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96a8a9f63f59d4892a2713d7b7244c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  useBusNotVca: 0
   volumeSlider: {fileID: 7662858059234398321}
   busToControl: vca:/Music
-  playerPrefKey: volume_music
 --- !u!1 &3963769308042071033
 GameObject:
   m_ObjectHideFlags: 0
@@ -1158,10 +1156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96a8a9f63f59d4892a2713d7b7244c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  useBusNotVca: 0
   volumeSlider: {fileID: 8685549988197054233}
   busToControl: vca:/Sounds
-  playerPrefKey: volume_sounds
 --- !u!1 &4056125905929437201
 GameObject:
   m_ObjectHideFlags: 0
@@ -1297,7 +1293,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7328072649552774232}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -1923,28 +1919,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5063942029411578272}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &5667366516998450935
 GameObject:
   m_ObjectHideFlags: 0

@@ -180,28 +180,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2679174174162368357}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 597305379
-      Data2: 1305981993
-      Data3: 2129166765
-      Data4: -1468089375
-    Path: event:/UI/ui_click
-  Event: 
-  PlayEvent: 0
-  StopEvent: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 0
+  id: ui_click
+  playOnEnable: 0
 --- !u!1 &3032644567492546148
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,7 +387,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8150911437407533469}
-        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:

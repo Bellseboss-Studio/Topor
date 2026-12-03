@@ -41,28 +41,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2223746876985859240}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: -1983090894
-      Data2: 1191729506
-      Data3: -1137875524
-      Data4: 521178006
-    Path: event:/SFX/Ambiences/amb_dia
-  Event: 
-  PlayEvent: 11
-  StopEvent: 12
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 3
+  id: amb_dia
+  playOnEnable: 1
 --- !u!1 &6464739106085012153
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,25 +121,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8421115780813450382}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: a65c3b91a738457593192155928f9a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: -1537585487
-      Data2: 1131250642
-      Data3: -410703731
-      Data4: -1694461224
-    Path: event:/Music/Levels/Level1
-  Event: 
-  PlayEvent: 11
-  StopEvent: 12
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  AllowNonRigidbodyDoppler: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  kind: 2
+  id: music_level1
+  playOnEnable: 1
