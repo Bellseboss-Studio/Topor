@@ -6,8 +6,8 @@ repository's **Releases** page; the other two only push to itch.io.
 | Workflow | Trigger | Artifact | Lands in | Secrets / vars |
 |---|---|---|---|---|
 | `release-playstore.yml` — **Release PlayStore (Signed AAB)** | `workflow_dispatch` (`version`, `bump`), **`main` only** | `Topor-<version>.aab`, signed with the upload key | **GitHub Release** `v<version>` (asset attached). Play Console upload stays manual. | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYALIAS_NAME`, `ANDROID_KEYALIAS_PASS` |
-| `build-webgl-itch.yml` — **Build WebGL (itch.io)** | `workflow_dispatch` (`version`, `channel`) | `build/WebGL` (directory, not a zip) | **itch.io**, channel **`webgl`** (override with the `channel` input, e.g. `dev`) | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `BUTLER_API_KEY` + vars `ITCH_USER`, `ITCH_GAME` |
-| `build-android-apk.yml` — **Build Android APK (itch.io)** | `workflow_dispatch` (`version`) | `Topor-<version>.apk`, signed with the upload key | **itch.io**, channel **`android`**. Run artifact `android-apk` (1 day) is a butler-outage fallback only — it is **not** a release and never appears on the Releases page. | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYALIAS_NAME`, `ANDROID_KEYALIAS_PASS`, `BUTLER_API_KEY` + vars `ITCH_USER`, `ITCH_GAME` |
+| `build-webgl-itch.yml` — **Build WebGL (itch.io)** | `workflow_dispatch` (`version`, `channel`) | `build/WebGL` (directory, not a zip) | **itch.io**, channel **`webgl`** (override with the `channel` input, e.g. `dev`) | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `BUTLER_CREDENTIALS` + vars `ITCH_USER`, `ITCH_GAME` |
+| `build-android-apk.yml` — **Build Android APK (itch.io)** | `workflow_dispatch` (`version`) | `Topor-<version>.apk`, signed with the upload key | **itch.io**, channel **`android`**. Run artifact `android-apk` (1 day) is a butler-outage fallback only — it is **not** a release and never appears on the Releases page. | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASS`, `ANDROID_KEYALIAS_NAME`, `ANDROID_KEYALIAS_PASS`, `BUTLER_CREDENTIALS` + vars `ITCH_USER`, `ITCH_GAME` |
 
 All three pin the same editor: `UNITY_VERSION: 6000.5.1f1` and
 `UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-<target>-3`, and all three refuse to run when
@@ -31,7 +31,7 @@ inputs cannot have a computed default, so the fallback lives in the `validate` j
 Actions → Variables), not secrets — the slug is public. They are the `<user>/<game>` half of
 `butler push <path> <user>/<game>:<channel>`. The game must already exist on itch.io.
 
-`BUTLER_API_KEY` is a **secret** shared by both itch workflows:
+`BUTLER_CREDENTIALS` is a **secret** shared by both itch workflows (it holds the itch.io API key; butler reads it through the `BUTLER_API_KEY` environment variable):
 
 ```bash
 butler login            # locally, once
@@ -41,7 +41,7 @@ butler status           # prints the stored key
 or generate one at **itch.io → Settings → API keys → New API key** (upload scope). Then:
 
 ```bash
-gh secret set BUTLER_API_KEY --repo Bellseboss-Studio/Topor
+gh secret set BUTLER_CREDENTIALS --repo Bellseboss-Studio/Topor
 ```
 
 Butler exits non-zero on a bad key, so a rotated key fails the workflow instead of shipping a

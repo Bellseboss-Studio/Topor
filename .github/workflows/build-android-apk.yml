@@ -196,7 +196,7 @@ jobs:
 
       - name: Push APK to itch
         env:
-          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
         run: |
           set -euo pipefail
           # butler accepts a single file; do NOT zip it. A .apk pushed to a channel is served by

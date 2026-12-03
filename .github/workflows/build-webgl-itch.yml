@@ -182,7 +182,7 @@ jobs:
 
       - name: Push to itch
         env:
-          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          BUTLER_API_KEY: ${{ secrets.BUTLER_CREDENTIALS }}
         run: |
           set -euo pipefail
           # Channels are created by butler on first push. Pushing the directory (not a zip) is
