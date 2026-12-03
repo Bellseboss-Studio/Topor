@@ -14,6 +14,7 @@
     "com.unity.test-framework": "1.7.0",
     "com.unity.timeline": "1.8.13",
     "com.unity.ugui": "2.5.0",
+    "com.unity.visualscripting": "1.9.13",
     "net.wraithavengames.unityinterfacesupport": "https://github.com/TheDudeFromCI/Unity-Interface-Support.git?path=/Packages/net.wraithavengames.unityinterfacesupport",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
