@@ -2,7 +2,8 @@
     "name": "Topor.Audio.Infra",
     "rootNamespace": "Topor.Audio.Infra",
     "references": [
-        "Topor.Audio.Domain"
+        "Topor.Audio.Domain",
+        "com.bellseboss.servicelocator"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
