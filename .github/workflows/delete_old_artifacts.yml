@@ -1,0 +1,26 @@
+name: Remove old artifacts
+
+# Ported as-is from galaga1981: the release/itch workflows upload run artifacts with 1-day
+# retention, but cancelled and failed runs still leave artifacts behind, and 14 days is enough
+# history to debug a bad build. Tags are skipped so release assets are never touched.
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Every day at 1am UTC
+    - cron: '0 1 * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  remove-old-artifacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Remove old artifacts
+        uses: c-hive/gha-remove-artifacts@v1
+        with:
+          age: '14 day'
+          skip-tags: true
