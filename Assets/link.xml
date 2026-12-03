@@ -1,0 +1,36 @@
+<linker>
+  <!--
+    Stripping protection for the audio module (design D6).
+
+    Scope is deliberately narrow: only the concrete Topor.Audio types that the service
+    boundary resolves at runtime are preserved (Resources.Load<AudioCatalog>,
+    AddComponent<UnityAudioService>, the ServiceLocator registration and the serialized
+    catalog rows). No assembly is preserved wholesale and Assembly-CSharp is untouched, so
+    Medium stripping still applies to the rest of the game.
+
+    The authoritative gate is the smoke run (logcat: no "missing script" / "type not found"),
+    not this file. Keep it in sync when a new audio type becomes entry-point-reachable.
+  -->
+  <assembly fullname="Topor.Audio.Domain" ignoreIfMissing="1">
+    <type fullname="Topor.Audio.Domain.AudioBus" preserve="all" />
+    <type fullname="Topor.Audio.Domain.AudioInventoryIds" preserve="all" />
+    <type fullname="Topor.Audio.Domain.BarGrid" preserve="all" />
+    <type fullname="Topor.Audio.Domain.IAudioService" preserve="all" />
+    <type fullname="Topor.Audio.Domain.VolumeMath" preserve="all" />
+  </assembly>
+
+  <assembly fullname="Topor.Audio.Infra" ignoreIfMissing="1">
+    <type fullname="Topor.Audio.Infra.AudioCatalog" preserve="all" />
+    <type fullname="Topor.Audio.Infra.AudioCatalogEntry" preserve="all" />
+    <type fullname="Topor.Audio.Infra.AudioEventTrigger" preserve="all" />
+    <type fullname="Topor.Audio.Infra.AudioServiceLocator" preserve="all" />
+    <type fullname="Topor.Audio.Infra.AudioSourcePool" preserve="all" />
+    <type fullname="Topor.Audio.Infra.MusicTrack" preserve="all" />
+    <type fullname="Topor.Audio.Infra.PoolCursor" preserve="all" />
+    <type fullname="Topor.Audio.Infra.UnityAudioService" preserve="all" />
+  </assembly>
+
+  <assembly fullname="Topor.Audio.Bootstrap" ignoreIfMissing="1">
+    <type fullname="Topor.Audio.Bootstrap.AudioBootstrap" preserve="all" />
+  </assembly>
+</linker>
