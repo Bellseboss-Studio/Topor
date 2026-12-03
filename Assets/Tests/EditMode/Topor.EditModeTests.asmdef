@@ -1,0 +1,25 @@
+{
+    "name": "Topor.EditModeTests",
+    "rootNamespace": "Topor.Audio.Tests",
+    "references": [
+        "Topor.Audio.Domain",
+        "Topor.Audio.Infra",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
