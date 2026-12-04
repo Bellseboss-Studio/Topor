@@ -10,25 +10,30 @@ public class GameLoop : MonoBehaviour, IGameLoop
     [SerializeField] private TouchTopo touchTopo;
     private TeaTime _idle, _ready, _game, _condition, _end;
     private TeaTime _currentTeaTime;
+    private Game.Domain.Interfaces.ITransitionService _transition;
     
     private void LoadScene(int escenaBuildIndex)
     {
         if (escenaBuildIndex == SceneManager.GetActiveScene().buildIndex)
         {
-            ServiceLocator.Instance.GetService<ITransitionService>().OcultarCortinilla();
-            ServiceLocator.Instance.GetService<ITransitionService>().OnEscenaLista -= LoadScene;
+            _transition.OcultarCortinilla();
+            _transition.OnEscenaLista -= LoadScene;
         }
     }
 
     void Start()
     {
-        ServiceLocator.Instance.GetService<ITransitionService>().OnEscenaLista += LoadScene;
-        ServiceLocator.Instance.GetService<ITransitionService>().OnCargaFinalizada += StartControlled;
+        _transition = ServiceLocator.Instance.GetService<Game.Domain.Interfaces.ITransitionService>();
+        _transition.OnEscenaLista += LoadScene;
+        _transition.OnCargaFinalizada += StartControlled;
     }
 
     private void OnDisable()
     {
-        ServiceLocator.Instance.GetService<ITransitionService>().OnCargaFinalizada -= StartControlled;
+        if (_transition != null)
+        {
+            _transition.OnCargaFinalizada -= StartControlled;
+        }
     }
 
     private void StartControlled()
@@ -130,7 +135,7 @@ public class GameLoop : MonoBehaviour, IGameLoop
                     .ShowEndGameAnimation(fruitsMono.AllFruitAreDead);
             }).Wait(() => ServiceLocator.Instance.GetService<IUiControllerService>().AnimationStartGame).Add(() =>
             {
-                ServiceLocator.Instance.GetService<ITransitionService>().IniciarCarga(nextScene + 1, 1);
+                _transition.IniciarCarga(nextScene + 1, 1);
             });
     }
 
