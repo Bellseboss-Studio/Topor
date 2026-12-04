@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Topor.Audio.Domain;
 using UnityEngine;
@@ -92,14 +93,49 @@ namespace Topor.Audio.Infra
             if (_musicGroup == null || _sfxGroup == null || _uiGroup == null)
             {
                 Debug.LogWarning("[Topor.Audio] ToporMixer is missing one or more groups (Music/SFX/UI); " +
-                                 "the affected bus uses the per-source volume fallback.");
+                                 "the affected bus uses the per-source volume fallback. Groups found: " +
+                                 DescribeGroups() + " (mixer: " + _mixer.name + ").");
             }
         }
 
         private AudioMixerGroup FirstGroup(string name)
         {
             AudioMixerGroup[] groups = _mixer.FindMatchingGroups(name);
-            return groups != null && groups.Length > 0 ? groups[0] : null;
+            if (groups != null && groups.Length > 0) return groups[0];
+
+            // Prefix matching misses a group that was renamed; fall back to an exact,
+            // case-insensitive scan so a rename degrades into a lookup, not a silent mute.
+            AudioMixerGroup[] all = AllGroups();
+            for (int i = 0; i < all.Length; i++)
+            {
+                AudioMixerGroup group = all[i];
+                if (group != null && string.Equals(group.name, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    return group;
+                }
+            }
+
+            return null;
+        }
+
+        private AudioMixerGroup[] AllGroups()
+        {
+            AudioMixerGroup[] all = _mixer.FindMatchingGroups(string.Empty);
+            return all ?? new AudioMixerGroup[0];
+        }
+
+        private string DescribeGroups()
+        {
+            AudioMixerGroup[] all = AllGroups();
+            if (all.Length == 0) return "(none)";
+
+            string[] names = new string[all.Length];
+            for (int i = 0; i < all.Length; i++)
+            {
+                names[i] = all[i] != null ? all[i].name : "null";
+            }
+
+            return string.Join(", ", names);
         }
 
         private AudioMixerGroup GroupFor(AudioBus bus)

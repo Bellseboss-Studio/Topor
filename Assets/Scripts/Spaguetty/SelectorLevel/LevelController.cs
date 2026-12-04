@@ -8,7 +8,12 @@ public class LevelController : MonoBehaviour
     public void StartLevel()
     {
         //oportinity to add some logic before start the level
-        ServiceLocator.Instance.GetService<ISaveDataToLevels>().SaveData(levelStartController);
+        if (ServiceLocatorGuard.TryGet<ISaveDataToLevels>(out var save))
+        {
+            save.SaveData(levelStartController);
+        }
+
+        // Progress must not be the gate that keeps the player out of the level.
         nextScene.NextTo(levelStartController.LevelIndex);
     }
 }

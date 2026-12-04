@@ -45,21 +45,24 @@ public class GameLoop : MonoBehaviour, IGameLoop
         _currentTeaTime = _idle;
         _currentTeaTime.Play();
         //suscribe to the event of the pause button
-        ServiceLocator.Instance.GetService<IFloatingPause>().OnPause += isPause =>
+        if (ServiceLocatorGuard.TryGet<IFloatingPause>(out var pause))
         {
-            if (isPause)
+            pause.OnPause += isPause =>
             {
-                touchTopo.CanPlaySounds(!isPause);
-                _currentTeaTime.Pause();
-            }
-            else
-            {
-                _currentTeaTime.Play();
-                touchTopo.CanPlaySounds(!isPause);
-            }
+                if (isPause)
+                {
+                    touchTopo.CanPlaySounds(!isPause);
+                    _currentTeaTime.Pause();
+                }
+                else
+                {
+                    _currentTeaTime.Play();
+                    touchTopo.CanPlaySounds(!isPause);
+                }
 
-            ServiceLocator.Instance.GetService<ITimeLineService>().IsPaused(isPause);
-        };
+                ServiceLocator.Instance.GetService<ITimeLineService>().IsPaused(isPause);
+            };
+        }
     }
 
     private void ConfigureGameLoop()

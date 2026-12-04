@@ -4,6 +4,9 @@ public class ConsumablePause : MonoBehaviour
 {
     public void Show()
     {
-        ServiceLocator.Instance.GetService<IFloatingPause>().Show();
+        if (ServiceLocatorGuard.TryGet<IFloatingPause>(out var pause))
+        {
+            pause.Show();
+        }
     }
 }

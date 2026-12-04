@@ -172,7 +172,14 @@ public abstract class Topo : MonoBehaviour
         transform.localRotation = Quaternion.identity;
         ConfigureTeaTime();
         _parent = parent;
-        ServiceLocator.Instance.GetService<IFloatingPause>().OnPause += isPause =>
+
+        // The pause service is registered by MainMenu; entering a level without it must not throw.
+        if (!ServiceLocatorGuard.TryGet<IFloatingPause>(out var pause))
+        {
+            return;
+        }
+
+        pause.OnPause += isPause =>
         {
             if (isPause)
             {
