@@ -69,7 +69,16 @@ namespace Game.Infrastructure.Unity
 
         private void EscenaCargada(Scene scene, LoadSceneMode mode)
         {
-            OnEscenaLista?.Invoke(scene.buildIndex);
+            // sceneLoaded fires after the new scene's Awake/OnEnable but BEFORE its Start,
+            // so subscribers that register in Start (GameLoop) would miss the event and the
+            // loading curtain would never hide. Defer one frame so Start has run.
+            StartCoroutine(NotificarEscenaLista(scene.buildIndex));
+        }
+
+        private IEnumerator NotificarEscenaLista(int buildIndex)
+        {
+            yield return null;
+            OnEscenaLista?.Invoke(buildIndex);
         }
     }
 }
