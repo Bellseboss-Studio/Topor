@@ -13,10 +13,10 @@ concurrency:
 
 # Same pinning convention as release-playstore.yml.
 # VERIFIED 2026-12-03 against Docker Hub:
-#   unityci/editor:ubuntu-6000.5.1f1-android-3 exists (and -3.2 / -3.2.2 / -4 / -4.0 / -4.0.0).
+#   unityci/editor:ubuntu-6000.5.3f1-android-4 exists (and -3.2 / -3.2.2 / -4 / -4.0 / -4.0.0).
 env:
-  UNITY_VERSION: 6000.5.1f1
-  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-android-3
+  UNITY_VERSION: 6000.5.3f1
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.3f1-android-4
   # Shared with build-webgl-itch.yml: same game, different channel.
   ITCH_USER: ${{ vars.ITCH_USER }}
   ITCH_GAME: ${{ vars.ITCH_GAME }}
