@@ -8,8 +8,9 @@ using NUnit.Framework;
 namespace Topor.SceneAudit.Tests
 {
     /// <summary>
-    /// Test A: the selector points at three distinct level configs with raw levelIndex 3/4/5,
-    /// and 3/4/5 resolve to Base/LevelDay/LevelNight in the build list.
+    /// Test A: all three selector buttons point at the same LevelConfigSO_Day4 asset (raw
+    /// levelIndex 4), index 4 resolves to LevelDay in the build list, and LevelNight is not
+    /// deployed at all.
     ///
     /// Test B: every build scene and the shared HUD prefab keeps a resolvable, video-free graph
     /// (no dangling SceneRoots anchor, no VideoPlayer document), and the restored LevelDay still
@@ -23,6 +24,9 @@ namespace Topor.SceneAudit.Tests
         private const string SceneRelativePath = "Scenes/FinalScenes/SelectorLevels.unity";
         private const string BuildSettingsRelativePath = "ProjectSettings/EditorBuildSettings.asset";
         private const string LevelDayRelativePath = "Scenes/FinalScenes/Levels/LevelDay.unity";
+        private const string LevelNightFileName = "LevelNight.unity";
+        private const string DayConfigGuid = "734eccacb5f6e7643b0dc28f14fd4a27";
+        private const string DayConfigFileName = "LevelConfigSO_Day4.asset";
         private const string CanvasUiGamePrefabRelativePath = "Prefabs/v1/CanvasUiGame.prefab";
         private const string SceneRootsAnchor = "9223372036854775807";
         private const string SceneRootsClassId = "1660057539";
@@ -89,14 +93,13 @@ namespace Topor.SceneAudit.Tests
         private static string ProjectRoot => Directory.GetParent(AssetsRoot).FullName;
 
         [Test]
-        public void SelectorLevels_ReferencesThreeDistinctConfigs_WithRawIndices3To5()
+        public void SelectorLevels_AllButtonsLoadLevelDay_AndLevelNightIsNotDeployed()
         {
             var guidToAsset = BuildGuidToAssetIndex();
 
             var sceneDocs = ParseDocuments(File.ReadAllText(Path.Combine(AssetsRoot, SceneRelativePath)));
 
             var buttons = new Dictionary<string, string>(); // GameObject name -> config guid
-            var configGuids = new List<string>();
 
             foreach (var doc in sceneDocs.Values)
             {
@@ -115,81 +118,63 @@ namespace Topor.SceneAudit.Tests
                 Assert.That(nameMatch.Success, Is.True, "GameObject " + goAnchor + " has no m_Name.");
 
                 var buttonName = nameMatch.Groups[1].Value;
-                var guid = config.Groups[1].Value;
 
                 Assert.That(buttons.ContainsKey(buttonName), Is.False,
                     "Duplicate selector button name: " + buttonName);
-                buttons[buttonName] = guid;
-                configGuids.Add(guid);
+                buttons[buttonName] = config.Groups[1].Value;
             }
 
-            Assert.That(configGuids.Count, Is.EqualTo(3), "SelectorLevels must carry exactly three levelConfig references.");
-            Assert.That(configGuids.Distinct().Count(), Is.EqualTo(3),
-                "All three selector buttons must point at distinct config assets.");
+            Assert.That(buttons.Count, Is.EqualTo(3),
+                "SelectorLevels must carry exactly three levelConfig references.");
+            Assert.That(buttons.Keys, Is.EquivalentTo(new[] { "Level1", "Level2", "Level3" }),
+                "The selector must expose the three Level1/Level2/Level3 buttons.");
 
-            var configs = new Dictionary<string, (string Name, int LevelIndex)>();
-            foreach (var guid in configGuids.Distinct())
-            {
-                Assert.That(guidToAsset.ContainsKey(guid), Is.True,
-                    "Config guid " + guid + " does not resolve to any asset under Assets/.");
+            var configGuids = buttons.Values.Distinct().ToArray();
+            Assert.That(configGuids.Length, Is.EqualTo(1),
+                "All three selector buttons must point at the same level config asset (LevelDay).");
+            Assert.That(configGuids[0], Is.EqualTo(DayConfigGuid),
+                "All three buttons must reference LevelConfigSO_Day4 (guid " + DayConfigGuid + ").");
 
-                var assetText = File.ReadAllText(guidToAsset[guid]);
-                var name = NameRegex.Match(assetText);
-                var index = LevelIndexRegex.Match(assetText);
+            Assert.That(guidToAsset.ContainsKey(configGuids[0]), Is.True,
+                "Config guid " + configGuids[0] + " does not resolve to any asset under Assets/.");
 
-                Assert.That(name.Success, Is.True, "Config " + guidToAsset[guid] + " has no m_Name.");
-                Assert.That(index.Success, Is.True, "Config " + guidToAsset[guid] + " has no levelIndex.");
+            var configPath = guidToAsset[configGuids[0]];
+            Assert.That(Path.GetFileName(configPath), Is.EqualTo(DayConfigFileName),
+                "The shared config asset must be " + DayConfigFileName + ", found " + configPath + ".");
 
-                configs[guid] = (name.Groups[1].Value.Trim(), int.Parse(index.Groups[1].Value));
-            }
+            var assetText = File.ReadAllText(configPath);
+            var name = NameRegex.Match(assetText);
+            var index = LevelIndexRegex.Match(assetText);
 
-            var indices = configs.Values.Select(c => c.LevelIndex).OrderBy(i => i).ToArray();
-            Assert.That(indices, Is.EqualTo(new[] { 3, 4, 5 }),
-                "The three configs must use raw levelIndex 3, 4 and 5 (0/1/2 are SplashScreen/MainMenu/SelectorLevels).");
-
-            // The design's button order: Level1 -> Base(3), Level2 -> Day(4), Level3 -> Night(5).
-            Assert.That(buttons, Does.ContainKey("Level1"));
-            Assert.That(buttons, Does.ContainKey("Level2"));
-            Assert.That(buttons, Does.ContainKey("Level3"));
-            Assert.That(configs[buttons["Level1"]].LevelIndex, Is.EqualTo(3));
-            Assert.That(configs[buttons["Level2"]].LevelIndex, Is.EqualTo(4));
-            Assert.That(configs[buttons["Level3"]].LevelIndex, Is.EqualTo(5));
+            Assert.That(name.Success, Is.True, "Config " + configPath + " has no m_Name.");
+            Assert.That(index.Success, Is.True, "Config " + configPath + " has no levelIndex.");
+            Assert.That(name.Groups[1].Value.Trim(), Is.EqualTo("LevelConfigSO_Day4"));
+            Assert.That(int.Parse(index.Groups[1].Value), Is.EqualTo(4),
+                "LevelConfigSO_Day4 must keep its raw levelIndex 4.");
 
             var buildScenes = ReadBuildScenePaths();
+            Assert.That(buildScenes.Length, Is.EqualTo(5),
+                "The build list must carry exactly five scenes: LevelNight is not deployed.");
 
-            // 3/4/5 must resolve to Base/Day/Night, never to the selector or menu.
-            Assert.That(Path.GetFileName(buildScenes[3]), Is.EqualTo("Base.unity"));
-            Assert.That(Path.GetFileName(buildScenes[4]), Is.EqualTo("LevelDay.unity"));
-            Assert.That(Path.GetFileName(buildScenes[5]), Is.EqualTo("LevelNight.unity"));
-
-            // The raw-index trap: 0/1/2 map to SplashScreen/MainMenu/SelectorLevels, so no config may use them.
+            // The raw-index trap: 4 is LevelDay, so a buggy index would land on the selector/menu.
             Assert.That(Path.GetFileName(buildScenes[0]), Is.EqualTo("SplashScreen.unity"));
             Assert.That(Path.GetFileName(buildScenes[1]), Is.EqualTo("MainMenu.unity"));
             Assert.That(Path.GetFileName(buildScenes[2]), Is.EqualTo("SelectorLevels.unity"));
+            Assert.That(Path.GetFileName(buildScenes[3]), Is.EqualTo("Base.unity"));
 
-            foreach (var config in configs.Values)
-            {
-                var resolvedScene = Path.GetFileName(buildScenes[config.LevelIndex]);
-                var expectedScene = config.Name switch
-                {
-                    "LevelConfigSO_Base3" => "Base.unity",
-                    "LevelConfigSO_Day4" => "LevelDay.unity",
-                    "LevelConfigSO_Night5" => "LevelNight.unity",
-                    _ => null
-                };
+            Assert.That(Path.GetFileName(buildScenes[4]), Is.EqualTo("LevelDay.unity"),
+                "Build index 4 must resolve to LevelDay.unity.");
 
-                Assert.That(expectedScene, Is.Not.Null, "Unexpected config asset name: " + config.Name);
-                Assert.That(resolvedScene, Is.EqualTo(expectedScene),
-                    config.Name + " (levelIndex " + config.LevelIndex + ") must resolve to " + expectedScene);
-            }
+            Assert.That(buildScenes.Any(p => Path.GetFileName(p) == LevelNightFileName), Is.False,
+                LevelNightFileName + " must be absent from the build list.");
         }
 
         [Test]
         public void BuildScenes_AndHudPrefab_KeepAResolvableVideoFreeGraph()
         {
             var buildScenes = ReadBuildScenePaths();
-            Assert.That(buildScenes.Length, Is.EqualTo(6),
-                "The build list must carry exactly six scenes.");
+            Assert.That(buildScenes.Length, Is.EqualTo(5),
+                "The build list must carry exactly five scenes (LevelNight is not deployed).");
 
             var scenePaths = buildScenes
                 .Select(p => Path.Combine(ProjectRoot, p.Replace('/', Path.DirectorySeparatorChar)))
@@ -264,8 +249,8 @@ namespace Topor.SceneAudit.Tests
         public void BuildScenes_ResolveEveryScript_AndCarryOneEnabledListenerAndEventSystem()
         {
             var buildScenes = ReadBuildScenePaths();
-            Assert.That(buildScenes.Length, Is.EqualTo(6),
-                "The build list must carry exactly six scenes.");
+            Assert.That(buildScenes.Length, Is.EqualTo(5),
+                "The build list must carry exactly five scenes (LevelNight is not deployed).");
 
             var guidToAsset = BuildGuidToAssetIndex();
             var packageGuids = BuildPackageGuidIndex();

@@ -3128,7 +3128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a2e9bfa518a42c9a2db6fb305a7d89c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelConfig: {fileID: 11400000, guid: 4cfcc1d46c4d80347826f6df520a6c26, type: 2}
+  levelConfig: {fileID: 11400000, guid: 734eccacb5f6e7643b0dc28f14fd4a27, type: 2}
   levelButton: {fileID: 2093896171}
 --- !u!1 &2117163778
 GameObject:
@@ -3276,7 +3276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a2e9bfa518a42c9a2db6fb305a7d89c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelConfig: {fileID: 11400000, guid: 6bbed97aae094c14980ae85ec59802c0, type: 2}
+  levelConfig: {fileID: 11400000, guid: 734eccacb5f6e7643b0dc28f14fd4a27, type: 2}
   levelButton: {fileID: 2117163782}
 --- !u!1 &2117839418
 GameObject:
