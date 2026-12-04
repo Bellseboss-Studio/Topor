@@ -27,6 +27,10 @@ namespace Topor.SceneAudit.Tests
         private const string SceneRootsAnchor = "9223372036854775807";
         private const string SceneRootsClassId = "1660057539";
         private const string VideoPlayerClassId = "328";
+        private const string AudioListenerClassId = "81";
+        private const string EventSystemScriptGuid = "76c392e42b5098c458856cdf6ecaaaa1";
+        private const string MonoBehaviourClassId = "114";
+        private const string ScriptFileId = "11500000";
 
         /// <summary>
         /// The three prefab instances the LevelDay restore had to remove (ServiceLocator,
@@ -40,15 +44,11 @@ namespace Topor.SceneAudit.Tests
         };
 
         /// <summary>
-        /// Unity's built-in engine scripts are bundled inside the Editor, not as project assets: they
-        /// have no .meta and AssetDatabase.GUIDToAssetPath does not resolve them. The AudioListener
-        /// that the restored LevelDay carries (a MonoBehaviour, not the native !u!81) is one of them.
+        /// No m_Script whitelist exists on purpose: Unity native components (AudioListener, Camera,
+        /// Transform...) do not carry m_Script at all, so every guid inside an m_Script reference must
+        /// resolve to a real asset under Assets/, Packages/ or Library/PackageCache/. Whitelisting a
+        /// guid can only hide a deleted script.
         /// </summary>
-        private static readonly HashSet<string> BuiltinEngineScriptGuids = new HashSet<string>(StringComparer.Ordinal)
-        {
-            "86c6556701af9e04380698b89f691b6e", // AudioListener (built-in)
-        };
-
         private static readonly Regex GuidRegex =
             new Regex(@"(?m)^guid:\s*([0-9a-f]{32})\s*$", RegexOptions.Compiled);
 
@@ -70,6 +70,13 @@ namespace Topor.SceneAudit.Tests
 
         private static readonly Regex AnyGuidRegex =
             new Regex(@"guid:\s*([0-9a-f]{32})", RegexOptions.Compiled);
+
+        private static readonly Regex ScriptGuidRegex =
+            new Regex(@"m_Script:\s*\{fileID:\s*" + ScriptFileId + @",\s*guid:\s*([0-9a-f]{32})",
+                RegexOptions.Compiled);
+
+        private static readonly Regex EnabledRegex =
+            new Regex(@"(?m)^\s*m_Enabled:\s*1\s*$", RegexOptions.Compiled);
 
         private static readonly Regex RootEntryRegex =
             new Regex(@"(?m)^\s*-\s*\{fileID:\s*(\d+)\}\s*$", RegexOptions.Compiled);
@@ -184,17 +191,22 @@ namespace Topor.SceneAudit.Tests
             Assert.That(buildScenes.Length, Is.EqualTo(6),
                 "The build list must carry exactly six scenes.");
 
-            var targets = buildScenes
+            var scenePaths = buildScenes
                 .Select(p => Path.Combine(ProjectRoot, p.Replace('/', Path.DirectorySeparatorChar)))
-                .Concat(new[] { Path.Combine(AssetsRoot, CanvasUiGamePrefabRelativePath) })
                 .ToArray();
 
+            var prefabPath = Path.Combine(AssetsRoot, CanvasUiGamePrefabRelativePath);
+
             var texts = new Dictionary<string, string>();
-            foreach (var file in targets)
+            foreach (var file in scenePaths.Concat(new[] { prefabPath }))
             {
                 Assert.That(File.Exists(file), Is.True, "Missing scene or prefab: " + file);
                 texts[file] = File.ReadAllText(file);
             }
+
+            var guidToAsset = BuildGuidToAssetIndex();
+            var packageGuids = BuildPackageGuidIndex();
+            bool Resolves(string guid) => guidToAsset.ContainsKey(guid) || packageGuids.Contains(guid);
 
             var referencedGuids = new HashSet<string>(StringComparer.Ordinal);
 
@@ -236,20 +248,61 @@ namespace Topor.SceneAudit.Tests
                 }
             }
 
-            var guidToAsset = BuildGuidToAssetIndex();
-            var unresolved = referencedGuids
-                .Where(g => !guidToAsset.ContainsKey(g) && !BuiltinEngineScriptGuids.Contains(g))
-                .ToArray();
-            if (unresolved.Length == 0)
-                return;
-
-            // Package assets live outside Assets/, so the fallback index walks Library/PackageCache
-            // and Packages/ only when a plain Assets lookup was not enough.
-            var packageGuids = BuildPackageGuidIndex();
+            var unresolved = referencedGuids.Where(g => !Resolves(g)).ToArray();
             foreach (var guid in unresolved)
-                Assert.That(packageGuids.Contains(guid), Is.True,
+                Assert.That(Resolves(guid), Is.True,
                     "Guid " + guid + " referenced by a build scene or " + CanvasUiGamePrefabRelativePath +
                     " does not resolve to any asset under Assets/, Packages/ or Library/PackageCache/.");
+        }
+
+        /// <summary>
+        /// Every build scene must resolve each m_Script reference and carry exactly one enabled
+        /// AudioListener and one EventSystem. Native components have no m_Script, so a dangling
+        /// script guid can only mean a deleted script — there is no built-in guid to whitelist.
+        /// </summary>
+        [Test]
+        public void BuildScenes_ResolveEveryScript_AndCarryOneEnabledListenerAndEventSystem()
+        {
+            var buildScenes = ReadBuildScenePaths();
+            Assert.That(buildScenes.Length, Is.EqualTo(6),
+                "The build list must carry exactly six scenes.");
+
+            var guidToAsset = BuildGuidToAssetIndex();
+            var packageGuids = BuildPackageGuidIndex();
+            bool Resolves(string guid) => guidToAsset.ContainsKey(guid) || packageGuids.Contains(guid);
+
+            foreach (var scenePath in buildScenes)
+            {
+                var file = Path.Combine(ProjectRoot, scenePath.Replace('/', Path.DirectorySeparatorChar));
+                Assert.That(File.Exists(file), Is.True, "Missing build scene: " + file);
+
+                var fileName = Path.GetFileName(file);
+                var text = File.ReadAllText(file);
+                var docs = ParseDocuments(text);
+
+                foreach (Match script in ScriptGuidRegex.Matches(text))
+                {
+                    var scriptGuid = script.Groups[1].Value;
+                    Assert.That(Resolves(scriptGuid), Is.True,
+                        fileName + " references the unresolved m_Script guid " + scriptGuid + ".");
+                }
+
+                var listeners = docs.Values.Where(d => d.ClassId == AudioListenerClassId).ToArray();
+                Assert.That(listeners.Length, Is.EqualTo(1),
+                    fileName + " must carry exactly one AudioListener (!u!" + AudioListenerClassId +
+                    "), found " + listeners.Length + ".");
+                Assert.That(EnabledRegex.IsMatch(listeners[0].Text), Is.True,
+                    fileName + "'s AudioListener is disabled.");
+
+                var eventSystems = docs.Values
+                    .Where(d => d.ClassId == MonoBehaviourClassId &&
+                                d.Text.Contains("guid: " + EventSystemScriptGuid, StringComparison.Ordinal))
+                    .ToArray();
+                Assert.That(eventSystems.Length, Is.EqualTo(1),
+                    fileName + " must carry exactly one EventSystem, found " + eventSystems.Length + ".");
+                Assert.That(EnabledRegex.IsMatch(eventSystems[0].Text), Is.True,
+                    fileName + "'s EventSystem is disabled.");
+            }
         }
 
         [Test]
