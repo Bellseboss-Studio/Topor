@@ -89,3 +89,6 @@ crashlytics-build.properties
 
 # Leftover FMOD editor log (locked by the running editor)
 /fmod_editor.log
+
+# Unity test runner output
+/TestResults.xml
