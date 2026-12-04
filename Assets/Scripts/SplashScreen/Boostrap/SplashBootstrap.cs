@@ -16,6 +16,7 @@ namespace Game.Splash.Bootstrap
 
         private ISplashService _iSplashService;
         private ITransitionServiceBoostrap _transitionService;
+        private List<SplashItem> _splashItems;
 
         private void Start()
         {
@@ -23,7 +24,7 @@ namespace Game.Splash.Bootstrap
             _iSplashService = splashService;
 
             // Generar la secuencia de items del splash
-            var splashItems = imagesToShow
+            _splashItems = imagesToShow
                 .Select(image => new SplashItem(SplashType.Image, image.imageName, image.timeToTransition))
                 .ToList();
 
@@ -35,21 +36,22 @@ namespace Game.Splash.Bootstrap
 
             // Ocultar la cortinilla para mostrar el splash
             _transitionService.OcultarCortinilla();
+        }
 
-            // Local function: evita lambdas con capturas de referencia fuera del control del ciclo de vida
-            void OnTransitionFinished()
+        // Debe ser un método de la clase: una local function crea un delegado distinto en cada Start()
+        // y no se puede desuscribir, así que el evento se quedaba apuntando a este objeto para siempre.
+        private void OnTransitionFinished()
+        {
+            if (_iSplashService != null && splashService != null)
             {
-                if (_iSplashService != null && splashService != null)
-                {
-                    _iSplashService.PlaySequence(splashItems);
-                }
+                _iSplashService.PlaySequence(_splashItems);
             }
         }
 
         private void OnSplashEnded()
         {
             _iSplashService.OnSplashEnded -= OnSplashEnded;
-            _transitionService.OnCargaFinalizada -= OnTransitionFinishedSafe;
+            _transitionService.OnCargaFinalizada -= OnTransitionFinished;
 
             SceneManager.LoadScene("MainMenu");
         }
@@ -58,16 +60,7 @@ namespace Game.Splash.Bootstrap
         {
             // Seguridad adicional
             _iSplashService.OnSplashEnded -= OnSplashEnded;
-            _transitionService.OnCargaFinalizada -= OnTransitionFinishedSafe;
-        }
-
-        // Método auxiliar para poder desuscribir correctamente el evento (no se puede desuscribir lambdas anónimas)
-        private void OnTransitionFinishedSafe()
-        {
-            if (_iSplashService != null)
-                _iSplashService.PlaySequence(imagesToShow
-                    .Select(image => new SplashItem(SplashType.Image, image.imageName, image.timeToTransition))
-                    .ToList());
+            _transitionService.OnCargaFinalizada -= OnTransitionFinished;
         }
     }
 }
