@@ -6,6 +6,6 @@ public class NextScene : MonoBehaviour
     public void NextTo(int sceneIndex)
     {
         //SceneManager.LoadScene(sceneIndex);
-        ServiceLocator.Instance.GetService<ITransitionService>().IniciarCarga(sceneIndex, 1);
+        ServiceLocator.Instance.GetService<Game.Domain.Interfaces.ITransitionService>().IniciarCarga(sceneIndex, 1);
     }
 }
