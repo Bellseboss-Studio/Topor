@@ -30,6 +30,7 @@ namespace Game.TransitionService.Bootstrap
             }
 
             ServiceLocator.Instance.RegisterService<ITransitionServiceBoostrap>(this);
+            ServiceLocator.Instance.RegisterService<Game.Domain.Interfaces.ITransitionService>(transitionService);
 
             // Suscribir eventos del servicio interno
             transitionService.OnCargaIniciada += HandleCargaIniciada;

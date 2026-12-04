@@ -24,13 +24,13 @@ concurrency:
 
 # game-ci/unity-builder derives its editor image tag from ProjectVersion.txt unless one is
 # given. We pin it here so the dependency is explicit instead of implicit.
-# VERIFIED 2026-12-03: unityci/editor:ubuntu-6000.5.1f1-android-3 exists on Docker Hub
+# VERIFIED 2026-12-03: unityci/editor:ubuntu-6000.5.3f1-android-4 exists on Docker Hub
 # (active tag; -4 / -4.0 / -4.0.0 also exist if the builder ever requires a newer image).
 # If it is missing, bump these two lines to the closest published tag that still matches the
 # project's editor version — do not leave customImage out, the builder refuses a mismatch.
 env:
-  UNITY_VERSION: 6000.5.1f1
-  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-android-3
+  UNITY_VERSION: 6000.5.3f1
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.3f1-android-4
 
 jobs:
   validate:

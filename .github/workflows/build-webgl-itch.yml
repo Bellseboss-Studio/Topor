@@ -15,11 +15,11 @@ concurrency:
 # game-ci/unity-builder derives its editor image from ProjectVersion.txt unless one is given;
 # we pin it for the same reason as release-playstore.yml.
 # VERIFIED 2026-12-03 against Docker Hub:
-#   unityci/editor:ubuntu-6000.5.1f1-webgl-3 exists (and -3.2 / -3.2.2 / -4 / -4.0 / -4.0.0).
+#   unityci/editor:ubuntu-6000.5.3f1-webgl-4 exists (and -3.2 / -3.2.2 / -4 / -4.0 / -4.0.0).
 # Topor uses the -3 suffix for Android already, so WebGL uses -3 too for a single convention.
 env:
-  UNITY_VERSION: 6000.5.1f1
-  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.1f1-webgl-3
+  UNITY_VERSION: 6000.5.3f1
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.5.3f1-webgl-4
   # itch.io target. These are repository VARIABLES, not secrets: the slug is public.
   # Settings -> Secrets and variables -> Actions -> Variables: ITCH_USER, ITCH_GAME.
   ITCH_USER: ${{ vars.ITCH_USER }}
