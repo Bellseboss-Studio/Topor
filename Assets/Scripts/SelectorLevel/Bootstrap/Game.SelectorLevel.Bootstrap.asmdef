@@ -1,6 +1,6 @@
 {
-    "name": "SelectorLevelBoostrapDefinition",
-    "rootNamespace": "",
+    "name": "Game.SelectorLevel.Bootstrap",
+    "rootNamespace": "Game.SelectorLevel.Bootstrap",
     "references": [
         "GUID:2260f398a160f064ea8c6f3a0ed6b4c6",
         "GUID:1a6c21feb567a6946a54a29c3baff3b0",

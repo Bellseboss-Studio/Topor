@@ -1,4 +1,4 @@
-﻿namespace SelectorLevel.Domain.UseCase
+﻿namespace Game.SelectorLevel.Domain.UseCases
 {
     public class ScrollSoundLogic : IScrollSoundUseCase
     {

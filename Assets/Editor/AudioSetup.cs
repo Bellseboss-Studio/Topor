@@ -3,12 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Topor.Audio.Infra;
+using Game.Audio.Infra;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Topor.Audio.EditorTools
+namespace Game.Audio.EditorTools
 {
     /// <summary>
     /// Deterministic, idempotent audio setup. Unity cannot be driven in batch here, so this is run
@@ -35,7 +35,7 @@ namespace Topor.Audio.EditorTools
             PopulateCatalog();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[Topor.Audio] Import settings applied and AudioCatalog clips wired from the inventory.");
+            Debug.Log("[Game.Audio] Import settings applied and AudioCatalog clips wired from the inventory.");
         }
 
         [MenuItem("Topor/Setup/Build Audio Mixer")]
@@ -44,7 +44,7 @@ namespace Topor.Audio.EditorTools
             BuildMixer();
         }
 
-        /// <summary>Batchmode entry point: -executeMethod Topor.Audio.EditorTools.AudioSetup.BatchSetup</summary>
+        /// <summary>Batchmode entry point: -executeMethod Game.Audio.EditorTools.AudioSetup.BatchSetup</summary>
         public static void BatchSetup()
         {
             SetupImportSettings();
@@ -149,12 +149,12 @@ namespace Topor.Audio.EditorTools
             var catalog = AssetDatabase.LoadAssetAtPath<AudioCatalog>(CatalogPath);
             if (catalog == null)
             {
-                Debug.LogWarning("[Topor.Audio] Catalog asset missing at " + CatalogPath);
+                Debug.LogWarning("[Game.Audio] Catalog asset missing at " + CatalogPath);
                 return;
             }
             if (!File.Exists(InventoryJsonPath))
             {
-                Debug.LogWarning("[Topor.Audio] Inventory JSON missing at " + InventoryJsonPath);
+                Debug.LogWarning("[Game.Audio] Inventory JSON missing at " + InventoryJsonPath);
                 return;
             }
 
@@ -180,7 +180,7 @@ namespace Topor.Audio.EditorTools
                         : AssetDatabase.LoadAssetAtPath<AudioClip>(clipPath);
                     if (clip == null)
                     {
-                        Debug.LogError("[Topor.Audio] Inventory clip not found at '" + clipPath +
+                        Debug.LogError("[Game.Audio] Inventory clip not found at '" + clipPath +
                                        "' (entry '" + entry.id + "'); the catalog slot is left empty.");
                     }
                     clips.Add(clip);
@@ -201,7 +201,7 @@ namespace Topor.Audio.EditorTools
         {
             if (AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath) != null)
             {
-                Debug.Log("[Topor.Audio] Mixer already exists at " + MixerPath + "; nothing to do.");
+                Debug.Log("[Game.Audio] Mixer already exists at " + MixerPath + "; nothing to do.");
                 return;
             }
 
@@ -212,7 +212,7 @@ namespace Topor.Audio.EditorTools
             Type controllerType = asm.GetType("UnityEditor.Audio.AudioMixerController");
             if (controllerType == null)
             {
-                Debug.LogError("[Topor.Audio] AudioMixerController not found. Create the mixer manually via " +
+                Debug.LogError("[Game.Audio] AudioMixerController not found. Create the mixer manually via " +
                                "Assets > Create > Audio Mixer (see docs/AUDIO-SETUP.md).");
                 return;
             }
@@ -227,7 +227,7 @@ namespace Topor.Audio.EditorTools
             }
             catch (Exception ex)
             {
-                Debug.LogError("[Topor.Audio] Could not create mixer: " + ex);
+                Debug.LogError("[Game.Audio] Could not create mixer: " + ex);
                 return;
             }
 
@@ -255,12 +255,12 @@ namespace Topor.Audio.EditorTools
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
-                Debug.Log("[Topor.Audio] Built " + MixerPath + " (Master<-Music/SFX/UI, 4 exposed params, CinematicDuck).");
+                Debug.Log("[Game.Audio] Built " + MixerPath + " (Master<-Music/SFX/UI, 4 exposed params, CinematicDuck).");
             }
             catch (Exception ex)
             {
                 AssetDatabase.SaveAssets();
-                Debug.LogError("[Topor.Audio] Mixer asset created but the graph is incomplete: " + ex.Message +
+                Debug.LogError("[Game.Audio] Mixer asset created but the graph is incomplete: " + ex.Message +
                                " — finish it in Window > Audio > Audio Mixer per docs/AUDIO-SETUP.md.");
             }
         }

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using Game.Splash.Domain.Entities;
+using Game.SplashScreen.Domain.Entities;
 
-namespace Game.Splash.Domain.Interfaces
+namespace Game.SplashScreen.Domain.Interfaces
 {
     public interface ISplashService
     {

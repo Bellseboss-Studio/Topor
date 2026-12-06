@@ -3,7 +3,7 @@ using Game.Domain.Interfaces;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.MainMenu.Infra.Unity
+namespace Game.MainMenu.Infra
 {
     public class MainMenuUIController : MonoBehaviour
     {

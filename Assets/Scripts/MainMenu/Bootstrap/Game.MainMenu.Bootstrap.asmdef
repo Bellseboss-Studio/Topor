@@ -1,6 +1,6 @@
 {
-    "name": "MainMenuBoostrapDefinition",
-    "rootNamespace": "",
+    "name": "Game.MainMenu.Bootstrap",
+    "rootNamespace": "Game.MainMenu.Bootstrap",
     "references": [
         "GUID:2260f398a160f064ea8c6f3a0ed6b4c6",
         "GUID:dd0bc626ca62b1e41b56acb53ea4075c",

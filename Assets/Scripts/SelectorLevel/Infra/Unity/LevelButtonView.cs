@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace SelectorLevel.Infra.Unity
+namespace Game.SelectorLevel.Infra.Unity
 {
     [RequireComponent(typeof(Button))]
     public class LevelButtonView : MonoBehaviour

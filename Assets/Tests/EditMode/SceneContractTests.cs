@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 
-namespace Topor.SceneAudit.Tests
+namespace Game.Tests.Scenes
 {
     /// <summary>
     /// Test A: all three selector buttons point at the same LevelConfigSO_Day4 asset (raw

@@ -1,7 +1,7 @@
 using NUnit.Framework;
-using Topor.Audio.Domain;
+using Game.Audio.Domain;
 
-namespace Topor.Audio.Tests
+namespace Game.Tests.Audio
 {
     /// <summary>
     /// Locks the resolved 20*log10 mapping (decision: "Resolved volume mapping conflict: 20log10, not squared").

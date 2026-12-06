@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Topor.Audio.Domain;
+using Game.Audio.Domain;
 using UnityEngine;
 
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>One catalog row: an id, its bus, and the clip variations that back it.</summary>
     [Serializable]

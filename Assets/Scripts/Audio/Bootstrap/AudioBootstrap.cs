@@ -1,9 +1,9 @@
-using Topor.Audio.Domain;
-using Topor.Audio.Infra;
+using Game.Audio.Domain;
+using Game.Audio.Infra;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Topor.Audio.Bootstrap
+namespace Game.Audio.Bootstrap
 {
     /// <summary>
     /// Self-registering audio boot. Runs once before the first scene, creates a persistent root,
@@ -26,7 +26,7 @@ namespace Topor.Audio.Bootstrap
             AudioCatalog catalog = Resources.Load<AudioCatalog>("AudioCatalog");
             if (catalog == null)
             {
-                Debug.LogWarning("[Topor.Audio] AudioCatalog not found in a Resources folder; " +
+                Debug.LogWarning("[Game.Audio] AudioCatalog not found in a Resources folder; " +
                                  "audio service not registered. Run Topor/Setup/Audio Import Settings.");
                 return;
             }

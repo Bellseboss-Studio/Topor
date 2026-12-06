@@ -8,7 +8,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace Topor.Editor
+namespace Game.Editor
 {
     /// <summary>
     /// Signed Android release build driven exclusively by environment variables.
@@ -18,7 +18,7 @@ namespace Topor.Editor
     /// so a GUI build fails closed instead of silently signing with a stale local keystore.
     ///
     /// Batch usage (never add -quit: Unity can exit 0 after a failed build):
-    ///   Unity.exe -batchmode -projectPath . -executeMethod Topor.Editor.BuildAndroid.BuildRelease -logFile -
+    ///   Unity.exe -batchmode -projectPath . -executeMethod Game.Editor.BuildAndroid.BuildRelease -logFile -
     ///   add -validateOnly to run the pre-build asserts without building.
     ///
     /// Required environment variables:
@@ -67,7 +67,7 @@ namespace Topor.Editor
             "Assets/Scenes/FinalScenes/Levels/LevelNight.unity",
         };
 
-        /// <summary>Batch entry point: -executeMethod Topor.Editor.BuildAndroid.BuildRelease.</summary>
+        /// <summary>Batch entry point: -executeMethod Game.Editor.BuildAndroid.BuildRelease.</summary>
         public static void BuildRelease()
         {
             Run(interactive: false);

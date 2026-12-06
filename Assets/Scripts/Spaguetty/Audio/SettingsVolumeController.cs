@@ -1,9 +1,9 @@
-using Topor.Audio.Domain;
-using Topor.Audio.Infra;
+using Game.Audio.Domain;
+using Game.Audio.Infra;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Topor.Audio
+namespace Game.Audio
 {
     /// <summary>
     /// Drives an <see cref="AudioBus"/> volume from a 0..1 UI slider. The boundary stays 0..1

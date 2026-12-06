@@ -1014,8 +1014,8 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 1366676297}
-          m_TargetAssemblyTypeName: SelectorLevel.Infra.Unity.ScrollSoundController,
-            SelectorLevelInfraDefinition
+          m_TargetAssemblyTypeName: Game.SelectorLevel.Infra.Unity.ScrollSoundController,
+            Game.SelectorLevel.Infra
           m_MethodName: OnScrollEnd
           m_Mode: 1
           m_Arguments:
@@ -1031,8 +1031,8 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 1366676297}
-          m_TargetAssemblyTypeName: SelectorLevel.Infra.Unity.ScrollSoundController,
-            SelectorLevelInfraDefinition
+          m_TargetAssemblyTypeName: Game.SelectorLevel.Infra.Unity.ScrollSoundController,
+            Game.SelectorLevel.Infra
           m_MethodName: OnScrollStart
           m_Mode: 1
           m_Arguments:
@@ -1577,7 +1577,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 432728981}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -3067,7 +3067,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 806293919}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -3215,7 +3215,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1895618494}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -3362,7 +3362,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1656493343}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:

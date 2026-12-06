@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Game.Splash.Bootstrap
+namespace Game.SplashScreen.Bootstrap
 {
     [Serializable]
     public class SplashScreenSerializable

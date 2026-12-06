@@ -1,6 +1,6 @@
 {
-    "name": "SaveDataToLevelsDomainDefinition",
-    "rootNamespace": "",
+    "name": "Game.SaveDataToLevels.Domain",
+    "rootNamespace": "Game.SaveDataToLevels.Domain",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

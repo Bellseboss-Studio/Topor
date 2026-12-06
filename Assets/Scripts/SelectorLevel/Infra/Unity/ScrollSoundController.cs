@@ -1,9 +1,9 @@
-﻿using SelectorLevel.Domain.UseCase;
-using Topor.Audio.Domain;
+﻿using Game.SelectorLevel.Domain.UseCases;
+using Game.Audio.Domain;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SelectorLevel.Infra.Unity
+namespace Game.SelectorLevel.Infra.Unity
 {
     [RequireComponent(typeof(ScrollRect))]
     public class ScrollSoundController : MonoBehaviour

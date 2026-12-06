@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using Game.Domain.Interfaces;
-using Game.Splash.Domain.Entities;
-using Game.Splash.Domain.Interfaces;
-using Game.Splash.Infra.Unity;
+using Game.SplashScreen.Domain.Entities;
+using Game.SplashScreen.Domain.Interfaces;
+using Game.SplashScreen.Infra.Unity;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Game.Splash.Bootstrap
+namespace Game.SplashScreen.Bootstrap
 {
     public class SplashBootstrap : MonoBehaviour
     {

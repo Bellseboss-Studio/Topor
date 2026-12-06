@@ -1,6 +1,6 @@
 {
-    "name": "SelectorLevelDomainDefinition",
-    "rootNamespace": "",
+    "name": "Game.SelectorLevel.Domain",
+    "rootNamespace": "Game.SelectorLevel.Domain",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

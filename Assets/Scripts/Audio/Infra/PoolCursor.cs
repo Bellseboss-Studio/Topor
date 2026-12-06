@@ -1,4 +1,4 @@
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>Round-robin cursor. Pure and allocation-free so it is cheap to unit test.</summary>
     public struct PoolCursor

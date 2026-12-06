@@ -1,6 +1,6 @@
 {
-    "name": "SplashScreenDomainDefinition",
-    "rootNamespace": "",
+    "name": "Game.SplashScreen.Domain",
+    "rootNamespace": "Game.SplashScreen.Domain",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

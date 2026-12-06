@@ -4,7 +4,7 @@ using Game.Domain.Interfaces;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Game.Infrastructure.Unity
+namespace Game.TransitionService.Infra.Unity
 {
     public class SceneTransitionService : MonoBehaviour, ITransitionService
     {

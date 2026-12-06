@@ -1,4 +1,4 @@
-using Game.Infrastructure.Unity;
+using Game.TransitionService.Infra.Unity;
 using UnityEngine;
 
 namespace Game.TransitionService.Bootstrap

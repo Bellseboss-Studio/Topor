@@ -1,6 +1,6 @@
 # Audio setup (android-release-resign — S3)
 
-S3 replaces FMOD with a first-class **Topor.Audio** feature module, but the Editor could not be
+S3 replaces FMOD with a first-class **Game.Audio** feature module, but the Editor could not be
 driven during the apply phase (a `Unity.exe` instance holds the Library lock; batchmode is
 forbidden here). Everything committed is **valid by construction**; the two Editor operations that
 need Unity are scripted and run exactly once, manually.
@@ -44,7 +44,7 @@ ambience, and uses `PlayOneShot` (never looping) for SFX/UI.
 `AudioCatalog` entries are authored with ids/bus/loop and empty clip arrays. The import menu item
 reads `Assets/Audio/audio-inventory.json` (the machine-readable companion of the inventory) and
 assigns `clips`, `clipBaseDb` and `layerIds` per id, preserving the inventory order. Ids are kept in
-sync with `Topor.Audio.Domain.AudioInventoryIds` by an EditMode test.
+sync with `Game.Audio.Domain.AudioInventoryIds` by an EditMode test.
 
 ## Paths
 

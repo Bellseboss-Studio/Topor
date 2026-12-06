@@ -1,6 +1,6 @@
 {
-    "name": "Topor.Audio.Domain",
-    "rootNamespace": "Topor.Audio.Domain",
+    "name": "Game.Audio.Domain",
+    "rootNamespace": "Game.Audio.Domain",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

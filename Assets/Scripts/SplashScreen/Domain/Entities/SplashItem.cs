@@ -1,4 +1,4 @@
-namespace Game.Splash.Domain.Entities
+namespace Game.SplashScreen.Domain.Entities
 {
     public enum SplashType
     {

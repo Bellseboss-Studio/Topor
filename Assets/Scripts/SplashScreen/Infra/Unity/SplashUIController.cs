@@ -1,10 +1,10 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Game.Splash.Domain.Entities;
+using Game.SplashScreen.Domain.Entities;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Splash.Infra.Unity
+namespace Game.SplashScreen.Infra.Unity
 {
     public class SplashUIController : MonoBehaviour
     {

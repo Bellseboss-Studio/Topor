@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using Game.Splash.Domain.Entities;
-using Game.Splash.Domain.Interfaces;
+using Game.SplashScreen.Domain.Entities;
+using Game.SplashScreen.Domain.Interfaces;
 using UnityEngine;
 
-namespace Game.Splash.Infra.Unity
+namespace Game.SplashScreen.Infra.Unity
 {
     public class SplashService : MonoBehaviour, ISplashService
     {

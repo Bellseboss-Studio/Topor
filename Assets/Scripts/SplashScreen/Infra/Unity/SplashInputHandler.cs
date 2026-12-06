@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-namespace Game.Splash.Infra.Unity
+namespace Game.SplashScreen.Infra.Unity
 {
     public class SplashInputHandler : MonoBehaviour, IPointerDownHandler
     {

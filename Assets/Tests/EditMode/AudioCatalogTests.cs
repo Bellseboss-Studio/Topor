@@ -1,11 +1,11 @@
 using System.Linq;
 using NUnit.Framework;
-using Topor.Audio.Domain;
-using Topor.Audio.Infra;
+using Game.Audio.Domain;
+using Game.Audio.Infra;
 using UnityEditor;
 using UnityEngine;
 
-namespace Topor.Audio.Tests
+namespace Game.Tests.Audio
 {
     /// <summary>
     /// Guards the inventory/catalog contract: the authored catalog must cover exactly the ids in the

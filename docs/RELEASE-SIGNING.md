@@ -126,7 +126,7 @@ Run from the project root. The credentials are already in the environment of the
   -batchmode \
   -nographics \
   -projectPath "D:/Unity/Topor" \
-  -executeMethod Topor.Editor.BuildAndroid.BuildRelease \
+  -executeMethod Game.Editor.BuildAndroid.BuildRelease \
   -logFile "build-android.log"
 ```
 
@@ -146,7 +146,7 @@ ARM64, minSdk 26, R8, keystore reachable) and exit without building:
 ```bash
 "E:/Unity/6000.5.1f1/Editor/Unity.exe" -batchmode -nographics \
   -projectPath "D:/Unity/Topor" \
-  -executeMethod Topor.Editor.BuildAndroid.BuildRelease \
+  -executeMethod Game.Editor.BuildAndroid.BuildRelease \
   -validateOnly -logFile "build-android.log"
 ```
 
@@ -177,7 +177,7 @@ shared level config (`Assets/SO/Game/Levels/LevelConfig/LevelConfigSO.asset`, fi
 points at index `3` — `Base`. If you ever insert a scene, re-check `levelIndex`, otherwise the level
 button silently loads the wrong scene.
 
-`Assets/link.xml` preserves only the `Topor.Audio` types (domain, infra, bootstrap). It is not a
+`Assets/link.xml` preserves only the `Game.Audio` types (domain, infra, bootstrap). It is not a
 blanket preserve: Medium stripping still applies to the rest of the game. Do not turn it into an
 assembly-wide allow-list to "fix" a missing-script warning — fix the missing reference and confirm
 with the smoke run.

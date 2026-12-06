@@ -1,6 +1,6 @@
 {
-    "name": "TrasitionServiceDomainDefinition",
-    "rootNamespace": "",
+    "name": "Game.TransitionService.Domain",
+    "rootNamespace": "Game.TransitionService.Domain",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

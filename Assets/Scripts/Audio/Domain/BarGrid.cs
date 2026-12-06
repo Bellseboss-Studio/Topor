@@ -1,6 +1,6 @@
 using System;
 
-namespace Topor.Audio.Domain
+namespace Game.Audio.Domain
 {
     /// <summary>
     /// Bar math for the Level1 stem loop (135 BPM, 4/4). Pure so it is unit-testable.

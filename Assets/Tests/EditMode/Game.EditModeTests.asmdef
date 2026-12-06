@@ -1,6 +1,6 @@
 {
-    "name": "Topor.EditModeTests",
-    "rootNamespace": "Topor.Audio.Tests",
+    "name": "Game.EditModeTests",
+    "rootNamespace": "Game.Tests",
     "references": [
         "GUID:1a6c21feb567a6946a54a29c3baff3b0",
         "GUID:b08091170c9425340b33c2910479ce3b",

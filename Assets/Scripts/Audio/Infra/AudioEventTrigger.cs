@@ -1,7 +1,7 @@
-using Topor.Audio.Domain;
+using Game.Audio.Domain;
 using UnityEngine;
 
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>
     /// Scene/prefab replacement for the legacy studio event-emitter component.
@@ -36,7 +36,7 @@ namespace Topor.Audio.Infra
             IAudioService audio = AudioServiceLocator.TryGet();
             if (audio == null)
             {
-                Debug.LogWarning("[Topor.Audio] AudioEventTrigger id='" + id + "' ignored: no IAudioService registered.");
+                Debug.LogWarning("[Game.Audio] AudioEventTrigger id='" + id + "' ignored: no IAudioService registered.");
                 return;
             }
 

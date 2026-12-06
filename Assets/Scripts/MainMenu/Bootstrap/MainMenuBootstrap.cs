@@ -1,5 +1,5 @@
 ﻿using Game.Domain.Interfaces;
-using Game.MainMenu.Infra.Unity;
+using Game.MainMenu.Infra;
 using UnityEngine;
 
 namespace Game.MainMenu.Bootstrap

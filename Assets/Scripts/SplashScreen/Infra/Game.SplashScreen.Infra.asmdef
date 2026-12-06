@@ -1,6 +1,6 @@
 {
-    "name": "SplashScreenInfraDefinition",
-    "rootNamespace": "",
+    "name": "Game.SplashScreen.Infra",
+    "rootNamespace": "Game.SplashScreen.Infra",
     "references": [
         "GUID:1938d176b6b90004d967d52f01006f73",
         "GUID:2efdf63914f6cda4fb7c315f53136045",

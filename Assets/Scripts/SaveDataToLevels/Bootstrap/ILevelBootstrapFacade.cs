@@ -2,7 +2,7 @@
 
 namespace Game.SaveDataToLevels.Bootstrap
 {
-    public interface ILevelBoostrapFacade
+    public interface ILevelBootstrapFacade
     {
         void SaveLevel(LevelConfig level);
         LevelConfig GetCurrentLevel();

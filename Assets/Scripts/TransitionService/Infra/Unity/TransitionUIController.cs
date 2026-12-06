@@ -4,7 +4,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Infrastructure.Unity
+namespace Game.TransitionService.Infra.Unity
 {
     public class TransitionUIController : MonoBehaviour
     {

@@ -1,6 +1,6 @@
 {
-    "name": "SelectorLevelInfraDefinition",
-    "rootNamespace": "",
+    "name": "Game.SelectorLevel.Infra",
+    "rootNamespace": "Game.SelectorLevel.Infra",
     "references": [
         "GUID:2afb197bf45d62e4aa93f0d13d6567cb",
         "GUID:8173d97f98254ca468fcd1280f38862c",

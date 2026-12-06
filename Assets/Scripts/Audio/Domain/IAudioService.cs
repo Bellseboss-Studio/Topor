@@ -1,4 +1,4 @@
-namespace Topor.Audio.Domain
+namespace Game.Audio.Domain
 {
     /// <summary>
     /// Audio contract. Engine-free: the Infra layer supplies the

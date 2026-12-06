@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>
     /// Fixed pool of AudioSources created at boot. Round-robin selection plus PlayOneShot keeps

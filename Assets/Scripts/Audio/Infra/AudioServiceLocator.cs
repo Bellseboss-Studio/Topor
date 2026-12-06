@@ -1,6 +1,6 @@
-using Topor.Audio.Domain;
+using Game.Audio.Domain;
 
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>
     /// Null-safe access to the registered audio service.

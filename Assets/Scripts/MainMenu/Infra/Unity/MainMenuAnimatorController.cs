@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Game.MainMenu.Infra.Unity
+namespace Game.MainMenu.Infra
 {
     [RequireComponent(typeof(Animator))]
     public class MainMenuAnimatorController : MonoBehaviour

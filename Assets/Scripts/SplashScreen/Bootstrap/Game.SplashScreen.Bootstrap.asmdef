@@ -1,6 +1,6 @@
 {
-    "name": "SplashScreenBoostrapDefinition",
-    "rootNamespace": "",
+    "name": "Game.SplashScreen.Bootstrap",
+    "rootNamespace": "Game.SplashScreen.Bootstrap",
     "references": [
         "GUID:2260f398a160f064ea8c6f3a0ed6b4c6",
         "GUID:1938d176b6b90004d967d52f01006f73",

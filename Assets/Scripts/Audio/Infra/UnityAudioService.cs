@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Topor.Audio.Domain;
+using Game.Audio.Domain;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>
     /// Unity-backed <see cref="IAudioService"/>. Fixed 8 SFX + 4 UI voice pools, PlayOneShot for
@@ -76,7 +76,7 @@ namespace Topor.Audio.Infra
 
             if (_mixer == null)
             {
-                Debug.Log("[Topor.Audio] No AudioMixer assigned; using per-source volume fallback. " +
+                Debug.Log("[Game.Audio] No AudioMixer assigned; using per-source volume fallback. " +
                           "Run Topor/Setup/Build Audio Mixer and reopen to enable the mixer.");
             }
 
@@ -92,7 +92,7 @@ namespace Topor.Audio.Infra
 
             if (_musicGroup == null || _sfxGroup == null || _uiGroup == null)
             {
-                Debug.LogWarning("[Topor.Audio] ToporMixer is missing one or more groups (Music/SFX/UI); " +
+                Debug.LogWarning("[Game.Audio] ToporMixer is missing one or more groups (Music/SFX/UI); " +
                                  "the affected bus uses the per-source volume fallback. Groups found: " +
                                  DescribeGroups() + " (mixer: " + _mixer.name + ").");
             }
@@ -247,12 +247,12 @@ namespace Topor.Audio.Infra
             AudioCatalogEntry entry = _catalog != null ? _catalog.Find(soundId) : null;
             if (entry == null)
             {
-                Debug.LogWarning("[Topor.Audio] Id '" + soundId + "' not found in the audio catalog; no-op.");
+                Debug.LogWarning("[Game.Audio] Id '" + soundId + "' not found in the audio catalog; no-op.");
                 return;
             }
             if (entry.clips == null || entry.clips.Length == 0)
             {
-                Debug.LogWarning("[Topor.Audio] Id '" + soundId + "' has no clip assigned yet; no-op.");
+                Debug.LogWarning("[Game.Audio] Id '" + soundId + "' has no clip assigned yet; no-op.");
                 return;
             }
 
@@ -260,7 +260,7 @@ namespace Topor.Audio.Infra
             AudioClip clip = entry.clips[index];
             if (clip == null)
             {
-                Debug.LogWarning("[Topor.Audio] Id '" + soundId + "' clip slot is empty; no-op.");
+                Debug.LogWarning("[Game.Audio] Id '" + soundId + "' clip slot is empty; no-op.");
                 return;
             }
 
@@ -291,7 +291,7 @@ namespace Topor.Audio.Infra
             AudioCatalogEntry entry = _catalog != null ? _catalog.Find(musicId) : null;
             if (entry == null || entry.clips == null || entry.clips.Length == 0)
             {
-                Debug.LogWarning("[Topor.Audio] Music id '" + musicId + "' has no clip; no-op.");
+                Debug.LogWarning("[Game.Audio] Music id '" + musicId + "' has no clip; no-op.");
                 return;
             }
 
@@ -381,7 +381,7 @@ namespace Topor.Audio.Infra
             AudioCatalogEntry entry = _catalog != null ? _catalog.Find(ambienceId) : null;
             if (entry == null || entry.clips == null || entry.clips.Length == 0 || entry.clips[0] == null)
             {
-                Debug.LogWarning("[Topor.Audio] Ambience id '" + ambienceId + "' has no clip; no-op.");
+                Debug.LogWarning("[Game.Audio] Ambience id '" + ambienceId + "' has no clip; no-op.");
                 return;
             }
 

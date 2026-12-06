@@ -1,6 +1,6 @@
 {
-    "name": "MainMenuInfraDefinition",
-    "rootNamespace": "",
+    "name": "Game.MainMenu.Infra",
+    "rootNamespace": "Game.MainMenu.Infra",
     "references": [
         "GUID:2efdf63914f6cda4fb7c315f53136045"
     ],

@@ -1,6 +1,6 @@
 {
-    "name": "SaveDataToLevelBoostrapDefinition",
-    "rootNamespace": "",
+    "name": "Game.SaveDataToLevels.Bootstrap",
+    "rootNamespace": "Game.SaveDataToLevels.Bootstrap",
     "references": [
         "GUID:8173d97f98254ca468fcd1280f38862c",
         "GUID:2260f398a160f064ea8c6f3a0ed6b4c6"

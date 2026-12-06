@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using Game.Splash.Domain.Entities;
-using Game.Splash.Domain.Interfaces;
+using Game.SplashScreen.Domain.Entities;
+using Game.SplashScreen.Domain.Interfaces;
 
-namespace Game.Splash.Domain.UseCases
+namespace Game.SplashScreen.Domain.UseCases
 {
     public class PlaySplashSequenceUseCase
     {

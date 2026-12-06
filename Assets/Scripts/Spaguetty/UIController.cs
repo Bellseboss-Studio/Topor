@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using TMPro;
-using Topor.Audio.Domain;
-using Topor.Audio.Infra;
+using Game.Audio.Domain;
+using Game.Audio.Infra;
 using UnityEngine;
 using UnityEngine.UI;
 using Debug = UnityEngine.Debug;

@@ -1,8 +1,8 @@
-using Topor.Audio.Domain;
+using Game.Audio.Domain;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Topor.Audio.Infra
+namespace Game.Audio.Infra
 {
     /// <summary>
     /// One music "track": a synchronized group of looping stem AudioSources. All stems start at the

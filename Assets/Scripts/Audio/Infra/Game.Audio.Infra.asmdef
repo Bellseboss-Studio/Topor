@@ -1,6 +1,6 @@
 {
-    "name": "Topor.Audio.Infra",
-    "rootNamespace": "Topor.Audio.Infra",
+    "name": "Game.Audio.Infra",
+    "rootNamespace": "Game.Audio.Infra",
     "references": [
         "GUID:1a6c21feb567a6946a54a29c3baff3b0",
         "GUID:2260f398a160f064ea8c6f3a0ed6b4c6"

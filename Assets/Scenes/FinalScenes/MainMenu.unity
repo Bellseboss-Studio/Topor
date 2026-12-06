@@ -2176,7 +2176,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 278297695}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -3240,7 +3240,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 1364808358}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:

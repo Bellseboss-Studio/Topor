@@ -1,14 +1,14 @@
 ﻿using Game.Domain.Interfaces;
 using Game.SaveDataToLevels.Bootstrap;
-using SelectorLevel.Infra.Unity;
-using Topor.Audio.Infra;
+using Game.SelectorLevel.Infra.Unity;
+using Game.Audio.Infra;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace SelectorLevel.Boostrap
+namespace Game.SelectorLevel.Bootstrap
 {
-    public class SelectLevelBoostrap : MonoBehaviour
+    public class SelectLevelBootstrap : MonoBehaviour
     {
         [Header("Dependencies")] [SerializeField]
         private ScrollSoundController scrollSoundController;
@@ -16,12 +16,12 @@ namespace SelectorLevel.Boostrap
         [Header("Level Buttons")] [SerializeField]
         private LevelButtonView[] levelButtons;
 
-        private ILevelBoostrapFacade SaveLevelService;
+        private ILevelBootstrapFacade SaveLevelService;
         private ITransitionService _transition;
 
         private void Start()
         {
-            SaveLevelService = ServiceLocator.Instance.GetService<ILevelBoostrapFacade>();
+            SaveLevelService = ServiceLocator.Instance.GetService<ILevelBootstrapFacade>();
             _transition = ServiceLocator.Instance.GetService<ITransitionService>();
             scrollSoundController.Configure(AudioServiceLocator.TryGet());
 

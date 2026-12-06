@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.SaveDataToLevels.Bootstrap
 {
-    public class LevelBootstrap : MonoBehaviour, ILevelBoostrapFacade
+    public class LevelBootstrap : MonoBehaviour, ILevelBootstrapFacade
     {
         private ILevelConfigService _levelService;
 
@@ -19,7 +19,7 @@ namespace Game.SaveDataToLevels.Bootstrap
             DontDestroyOnLoad(gameObject);
 
             _levelService = new LevelConfigService();
-            ServiceLocator.Instance.RegisterService<ILevelBoostrapFacade>(this);
+            ServiceLocator.Instance.RegisterService<ILevelBootstrapFacade>(this);
         }
 
         public void SaveLevel(LevelConfig level)

@@ -1,6 +1,6 @@
 {
-    "name": "TransitionServiceBoostrapDefinition",
-    "rootNamespace": "",
+    "name": "Game.TransitionService.Bootstrap",
+    "rootNamespace": "Game.TransitionService.Bootstrap",
     "references": [
         "GUID:2efdf63914f6cda4fb7c315f53136045",
         "GUID:c822cfa872a1d1d4989cf7507f6e135f",

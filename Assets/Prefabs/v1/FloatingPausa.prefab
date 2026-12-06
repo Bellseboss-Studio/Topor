@@ -345,7 +345,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 3932108239838601989}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -503,7 +503,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 7918625531796405147}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -975,7 +975,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 3234923851134401028}
-        m_TargetAssemblyTypeName: Topor.Audio.Infra.AudioEventTrigger, Topor.Audio.Infra
+        m_TargetAssemblyTypeName: Game.Audio.Infra.AudioEventTrigger, Game.Audio.Infra
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:

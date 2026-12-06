@@ -1,4 +1,4 @@
-namespace Topor.Audio.Domain
+namespace Game.Audio.Domain
 {
     /// <summary>Logical mixer buses. Order matches the exposed mixer parameters.</summary>
     public enum AudioBus

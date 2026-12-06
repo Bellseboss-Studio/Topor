@@ -3,7 +3,7 @@ using System.Linq;
 using Game.SaveDataToLevels.Domain.Entities;
 using UnityEngine;
 
-namespace SelectorLevel.Infra.Unity
+namespace Game.SelectorLevel.Infra.Unity
 {
     [CreateAssetMenu(fileName = "LevelConfigSO", menuName = "Game/Levels/LevelConfig")]
     public class ScriptableLevelConfig : ScriptableObject

@@ -1,6 +1,6 @@
 using System;
 
-namespace Topor.Audio.Domain
+namespace Game.Audio.Domain
 {
     /// <summary>
     /// Pure linear-amplitude to decibel conversion. Unity-free so it is unit-testable.
