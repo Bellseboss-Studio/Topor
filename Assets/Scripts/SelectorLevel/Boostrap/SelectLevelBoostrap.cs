@@ -1,6 +1,7 @@
-﻿using Game.SaveDataToLevels.Bootstrap;
-using Game.TransitionService.Bootstrap;
+﻿using Game.Domain.Interfaces;
+using Game.SaveDataToLevels.Bootstrap;
 using SelectorLevel.Infra.Unity;
+using Topor.Audio.Infra;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -16,13 +17,13 @@ namespace SelectorLevel.Boostrap
         private LevelButtonView[] levelButtons;
 
         private ILevelBoostrapFacade SaveLevelService;
-        private ITransitionServiceBoostrap transitionServiceBoostrap;
+        private ITransitionService _transition;
 
         private void Start()
         {
             SaveLevelService = ServiceLocator.Instance.GetService<ILevelBoostrapFacade>();
-            transitionServiceBoostrap = ServiceLocator.Instance.GetService<ITransitionServiceBoostrap>();
-            scrollSoundController.Configure();
+            _transition = ServiceLocator.Instance.GetService<ITransitionService>();
+            scrollSoundController.Configure(AudioServiceLocator.TryGet());
 
             foreach (var buttonView in levelButtons)
             {
@@ -30,7 +31,7 @@ namespace SelectorLevel.Boostrap
                 buttonView.Button.onClick.AddListener(() => OnLevelSelected(config));
             }
 
-            transitionServiceBoostrap.OcultarCortinilla();
+            _transition.OcultarCortinilla();
         }
 
         private void OnLevelSelected(ScriptableLevelConfig config)
@@ -45,9 +46,9 @@ namespace SelectorLevel.Boostrap
             SaveLevelService.SaveLevel(levelData);
 
 
-            transitionServiceBoostrap.OnCargaFinalizada +=
+            _transition.OnCargaFinalizada +=
                 () => Debug.Log($"Level {levelData.LevelIndex} selected. Transitioning...");
-            transitionServiceBoostrap.IniciarCarga(levelData.LevelIndex);
+            _transition.IniciarCarga(levelData.LevelIndex);
             foreach (var buttonView in levelButtons)
             {
                 buttonView.Button.interactable = false;

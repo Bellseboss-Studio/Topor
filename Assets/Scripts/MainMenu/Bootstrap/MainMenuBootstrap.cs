@@ -1,5 +1,5 @@
-﻿using Game.MainMenu.Infra.Unity;
-using Game.TransitionService.Bootstrap;
+﻿using Game.Domain.Interfaces;
+using Game.MainMenu.Infra.Unity;
 using UnityEngine;
 
 namespace Game.MainMenu.Bootstrap
@@ -10,7 +10,7 @@ namespace Game.MainMenu.Bootstrap
 
         private void Start()
         {
-            var transition = ServiceLocator.Instance.GetService<ITransitionServiceBoostrap>();
+            var transition = ServiceLocator.Instance.GetService<ITransitionService>();
             mainMenuController.Configure(transition);
         }
     }

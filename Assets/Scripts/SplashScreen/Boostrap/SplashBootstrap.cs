@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Game.TransitionService.Bootstrap;
+using Game.Domain.Interfaces;
 using Game.Splash.Domain.Entities;
 using Game.Splash.Domain.Interfaces;
 using Game.Splash.Infra.Unity;
@@ -15,12 +15,12 @@ namespace Game.Splash.Bootstrap
         [SerializeField] private List<SplashScreenSerializable> imagesToShow;
 
         private ISplashService _iSplashService;
-        private ITransitionServiceBoostrap _transitionService;
+        private ITransitionService _transitionService;
         private List<SplashItem> _splashItems;
 
         private void Start()
         {
-            _transitionService = ServiceLocator.Instance.GetService<ITransitionServiceBoostrap>();
+            _transitionService = ServiceLocator.Instance.GetService<ITransitionService>();
             _iSplashService = splashService;
 
             // Generar la secuencia de items del splash

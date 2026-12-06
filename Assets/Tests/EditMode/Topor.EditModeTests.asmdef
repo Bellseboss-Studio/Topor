@@ -2,8 +2,12 @@
     "name": "Topor.EditModeTests",
     "rootNamespace": "Topor.Audio.Tests",
     "references": [
-        "Topor.Audio.Domain",
-        "Topor.Audio.Infra",
+        "GUID:1a6c21feb567a6946a54a29c3baff3b0",
+        "GUID:b08091170c9425340b33c2910479ce3b",
+        "GUID:8173d97f98254ca468fcd1280f38862c",
+        "GUID:2afb197bf45d62e4aa93f0d13d6567cb",
+        "GUID:1938d176b6b90004d967d52f01006f73",
+        "GUID:2efdf63914f6cda4fb7c315f53136045",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

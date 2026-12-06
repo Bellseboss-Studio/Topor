@@ -1,6 +1,5 @@
 ﻿using SelectorLevel.Domain.UseCase;
 using Topor.Audio.Domain;
-using Topor.Audio.Infra;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,22 +14,24 @@ namespace SelectorLevel.Infra.Unity
         [SerializeField] private string scrollSoundId = "ui_scroll";
 
         private IScrollSoundUseCase _logic;
+        private IAudioService _audio;
         private bool _isScrolling;
 
-        public void Configure()
+        public void Configure(IAudioService audio)
         {
+            _audio = audio;
             _logic = new ScrollSoundLogic(minVelocityThreshold, maxVelocity);
         }
 
         private void Update()
         {
             if (!_isScrolling || _logic == null) return;
+            if (_audio == null) return;
 
             var currentVelocity = Mathf.Abs(scrollRect.velocity.x);
             if (_logic.ShouldPlay(currentVelocity))
             {
-                IAudioService audio = AudioServiceLocator.TryGet();
-                audio?.PlayUi(scrollSoundId);
+                _audio.PlayUi(scrollSoundId);
             }
         }
 

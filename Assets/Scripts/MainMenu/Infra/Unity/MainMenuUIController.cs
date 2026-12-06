@@ -1,7 +1,7 @@
 ﻿using System.Collections;
+using Game.Domain.Interfaces;
 using UnityEngine;
 using UnityEngine.UI;
-using Game.TransitionService.Bootstrap;
 
 namespace Game.MainMenu.Infra.Unity
 {
@@ -18,16 +18,16 @@ namespace Game.MainMenu.Infra.Unity
         [SerializeField] private MainMenuAnimatorController[] animatorController;
 
 
-        private ITransitionServiceBoostrap TransitionBoostrap;
+        private ITransitionService _transition;
 
-        public void Configure(ITransitionServiceBoostrap transition)
+        public void Configure(ITransitionService transition)
         {
-            TransitionBoostrap = transition;
+            _transition = transition;
 
             startButton.onClick.AddListener(OnStartClicked);
             optionsButton.onClick.AddListener(OnOptionsClicked);
 
-            TransitionBoostrap.OcultarCortinilla();
+            _transition.OcultarCortinilla();
         }
 
         private void OnDestroy()
@@ -64,7 +64,7 @@ namespace Game.MainMenu.Infra.Unity
         private IEnumerator LoadAfterDelay(float delay)
         {
             yield return new WaitForSeconds(delay);
-            TransitionBoostrap.IniciarCarga(nextSceneIndex, 0f);
+            _transition.IniciarCarga(nextSceneIndex, 0f);
         }
     }
 }

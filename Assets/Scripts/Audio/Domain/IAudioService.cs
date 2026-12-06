@@ -1,7 +1,7 @@
 namespace Topor.Audio.Domain
 {
     /// <summary>
-    /// Audio contract. UnityEngine-free: the Infra layer supplies the
+    /// Audio contract. Engine-free: the Infra layer supplies the
     /// implementation. Unknown ids are a logged no-op, never an exception.
     /// </summary>
     public interface IAudioService

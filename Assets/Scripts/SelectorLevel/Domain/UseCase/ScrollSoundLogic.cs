@@ -15,7 +15,7 @@
 
         public bool ShouldPlay(float velocity)
         {
-            float normalized = UnityEngine.Mathf.Clamp(velocity / _maxVelocity, 0, 1);
+            float normalized = (float)System.Math.Clamp((double)velocity / _maxVelocity, 0d, 1d);
 
             if (normalized > _minVelocityThreshold && _canPlay)
             {

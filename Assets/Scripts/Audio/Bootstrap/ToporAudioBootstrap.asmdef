@@ -2,9 +2,9 @@
     "name": "Topor.Audio.Bootstrap",
     "rootNamespace": "Topor.Audio.Bootstrap",
     "references": [
-        "Topor.Audio.Domain",
-        "Topor.Audio.Infra",
-        "com.bellseboss.servicelocator"
+        "GUID:2260f398a160f064ea8c6f3a0ed6b4c6",
+        "GUID:1a6c21feb567a6946a54a29c3baff3b0",
+        "GUID:b08091170c9425340b33c2910479ce3b"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

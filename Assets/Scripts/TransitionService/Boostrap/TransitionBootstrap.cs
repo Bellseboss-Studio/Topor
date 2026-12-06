@@ -1,16 +1,11 @@
-using System;
 using Game.Infrastructure.Unity;
 using UnityEngine;
 
 namespace Game.TransitionService.Bootstrap
 {
-    public class TransitionBootstrap : MonoBehaviour, ITransitionServiceBoostrap
+    public class TransitionBootstrap : MonoBehaviour
     {
         [SerializeField] private SceneTransitionService transitionService;
-
-        public event Action OnCargaIniciada;
-        public event Action OnCargaFinalizada;
-        public event Action<int> OnEscenaLista;
 
         private void Awake()
         {
@@ -29,38 +24,7 @@ namespace Game.TransitionService.Bootstrap
                 return;
             }
 
-            ServiceLocator.Instance.RegisterService<ITransitionServiceBoostrap>(this);
             ServiceLocator.Instance.RegisterService<Game.Domain.Interfaces.ITransitionService>(transitionService);
-
-            // Suscribir eventos del servicio interno
-            transitionService.OnCargaIniciada += HandleCargaIniciada;
-            transitionService.OnCargaFinalizada += HandleCargaFinalizada;
-            transitionService.OnEscenaLista += HandleEscenaLista;
         }
-
-        private void OnDestroy()
-        {
-            // Limpieza para evitar fugas de eventos
-            if (transitionService != null)
-            {
-                transitionService.OnCargaIniciada -= HandleCargaIniciada;
-                transitionService.OnCargaFinalizada -= HandleCargaFinalizada;
-                transitionService.OnEscenaLista -= HandleEscenaLista;
-            }
-        }
-
-        public void IniciarCarga(int escenaObjetivo, float delayAntesDeCarga = 0f)
-        {
-            transitionService?.IniciarCarga(escenaObjetivo, delayAntesDeCarga);
-        }
-
-        public void OcultarCortinilla()
-        {
-            transitionService?.OcultarCortinilla();
-        }
-
-        private void HandleCargaIniciada() => OnCargaIniciada?.Invoke();
-        private void HandleCargaFinalizada() => OnCargaFinalizada?.Invoke();
-        private void HandleEscenaLista(int index) => OnEscenaLista?.Invoke(index);
     }
 }
