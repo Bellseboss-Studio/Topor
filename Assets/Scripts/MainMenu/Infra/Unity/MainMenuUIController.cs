@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using Game.MainMenu.Domain;
 using Game.TransitionService.Bootstrap;
 
 namespace Game.MainMenu.Infra.Unity
@@ -19,20 +18,15 @@ namespace Game.MainMenu.Infra.Unity
         [SerializeField] private MainMenuAnimatorController[] animatorController;
 
 
-        private IMainMenuService MenuService;
-
         private ITransitionServiceBoostrap TransitionBoostrap;
 
-        public void Configure(IMainMenuService service, ITransitionServiceBoostrap transition)
+        public void Configure(ITransitionServiceBoostrap transition)
         {
-            MenuService = service;
             TransitionBoostrap = transition;
 
             startButton.onClick.AddListener(OnStartClicked);
             optionsButton.onClick.AddListener(OnOptionsClicked);
 
-            // Suscribirse a eventos del servicio (opcional)
-            MenuService.OnStartGame += HandleStartGame;
             TransitionBoostrap.OcultarCortinilla();
         }
 
@@ -40,20 +34,9 @@ namespace Game.MainMenu.Infra.Unity
         {
             startButton.onClick.RemoveListener(OnStartClicked);
             optionsButton.onClick.RemoveListener(OnOptionsClicked);
-            MenuService.OnStartGame -= HandleStartGame;
         }
 
         private void OnStartClicked()
-        {
-            MenuService.StartGame();
-        }
-
-        private void OnOptionsClicked()
-        {
-            MenuService.OpenOptions();
-        }
-
-        private void HandleStartGame()
         {
             // Deshabilitar botones
             startButton.interactable = false;
@@ -71,6 +54,11 @@ namespace Game.MainMenu.Infra.Unity
 
             // Esperar 1 segundo y luego hacer la transición
             StartCoroutine(LoadAfterDelay(1f));
+        }
+
+        private void OnOptionsClicked()
+        {
+            // El servicio de opciones se fue con MainMenu.Domain: el botón queda como no-op.
         }
 
         private IEnumerator LoadAfterDelay(float delay)
