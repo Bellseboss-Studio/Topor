@@ -129,9 +129,11 @@ namespace Topor.Presentation
                 if (canvas.renderMode == RenderMode.WorldSpace) continue;
 
                 // Screen Space - Camera puts the canvas inside the letterboxed viewport.
+                // Keep it just in front of the near plane: a plane further than the scene
+                // sprites lets world geometry occlude the HUD.
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = _camera;
-                canvas.planeDistance = Mathf.Max(canvas.planeDistance, _camera.nearClipPlane + 1f);
+                canvas.planeDistance = _camera.nearClipPlane + 0.1f;
             }
         }
     }

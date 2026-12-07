@@ -96,6 +96,7 @@ public class UIController : MonoBehaviour, IUiControllerService
         animationPanel.SetActive(false);
         endGamePanel.SetActive(false);
         uiOfGame.SetActive(false);
+        startPanel.transform.SetAsLastSibling();
         startPanel.SetActive(true);
     }
 
@@ -133,6 +134,7 @@ public class UIController : MonoBehaviour, IUiControllerService
 
     public void ShowEndGamePanel(bool winOrLose)
     {
+        endGamePanel.transform.SetAsLastSibling();
         endGamePanel.SetActive(true);
         startPanel.SetActive(false);
         animationPanel.SetActive(false);
